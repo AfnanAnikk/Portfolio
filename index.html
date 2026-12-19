@@ -68,7 +68,8 @@
     transition:background-color .2s ease, border-color .2s ease;
   }
   [data-theme="day"] .sidebar,
-  [data-theme="day"] .card{
+  [data-theme="day"] .card,
+  [data-theme="day"] .journey-card{
     box-shadow:0 2px 12px rgba(22,25,34,0.04);
   }
   .avatar{
@@ -149,9 +150,16 @@
     background:rgba(255,255,255,0.05); border:1px solid var(--line); padding:3px 9px; border-radius:6px;
   }
   [data-theme="day"] .proj-tag{background:rgba(22,25,34,0.05);}
-  .proj-links{display:flex; flex-wrap:wrap; gap:14px; margin-top:2px;}
-  .proj a.link{font-size:12.5px; font-weight:600; color:var(--accent); text-decoration:none;}
-  .proj a.link:hover{text-decoration:underline;}
+  .proj-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;}
+  .proj a.link{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:600; color:var(--ink); text-decoration:none;
+    background:var(--surface); border:1px solid var(--line); border-radius:9px;
+    padding:6px 11px; transition:border-color .18s, color .18s, background-color .18s;
+  }
+  .proj a.link .ui-ico{color:var(--accent); transition:transform .18s;}
+  .proj a.link:hover{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft);}
+  .proj a.link:hover .ui-ico{transform:translate(1.5px,-1.5px);}
 
   .proj-image{
     border-radius:10px;
@@ -174,13 +182,244 @@
   }
 
   .experience-image {
-  width: 100%;
-  max-width: 180px;
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-radius: 12px;
-  margin-bottom: 16px;
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 16px;
   }
+
+  /* Expandable journey card */
+  .journey-wrap{
+    background:
+      linear-gradient(135deg, rgba(110,140,255,0.06), rgba(57,216,170,0.04) 55%, rgba(168,85,247,0.04)),
+      var(--surface);
+    border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; transition:border-color .18s, background-color .2s ease, box-shadow .2s ease;
+  }
+  [data-theme="day"] .journey-wrap{
+    background:
+      linear-gradient(135deg, rgba(67,97,238,0.05), rgba(14,138,104,0.03) 55%, rgba(168,85,247,0.03)),
+      var(--surface);
+  }
+  .journey-wrap.open{
+    border-color:var(--accent);
+    box-shadow:0 8px 28px rgba(67,97,238,0.12);
+  }
+  .journey-card{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    width:100%; text-align:left; cursor:pointer; font-family:inherit;
+    padding:18px 24px; background:transparent; border:none; color:var(--ink);
+    transition:background-color .18s ease;
+  }
+  .journey-card:hover{background:rgba(110,140,255,0.06);}
+  .journey-card-left{display:flex; align-items:center; gap:12px; min-width:0; flex-wrap:wrap;}
+  .journey-card h3{
+    font-size:15.5px; margin:0;
+    background:linear-gradient(90deg, var(--ink), var(--accent-ink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .journey-years{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    color:#fff; background:linear-gradient(135deg, #4361EE, #7C3AED);
+    padding:4px 10px; border-radius:8px; white-space:nowrap;
+  }
+  .journey-arrow{
+    width:30px; height:30px; border-radius:9px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--accent);
+    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:border-color .18s, background-color .18s, transform .22s ease;
+  }
+  .journey-card:hover .journey-arrow{border-color:var(--accent); background:var(--accent-soft);}
+  .journey-wrap.open .journey-arrow{
+    border-color:var(--accent); background:var(--accent-soft); transform:rotate(90deg);
+  }
+  .journey-panel{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .28s ease;
+  }
+  .journey-wrap.open .journey-panel{grid-template-rows:1fr;}
+  .journey-panel-inner{overflow:hidden;}
+  .journey-content{
+    padding:18px 24px 22px; border-top:1px solid var(--line);
+  }
+  .journey-nav{
+    display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;
+  }
+  .journey-nav-title{
+    font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:600; margin:0;
+  }
+  .modal-back{
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--surface-2); border:1px solid var(--line); color:var(--ink);
+    border-radius:9px; cursor:pointer; font-family:'JetBrains Mono',monospace;
+    font-size:12px; padding:6px 10px; transition:border-color .18s, color .18s, background-color .18s; white-space:nowrap;
+  }
+  .modal-back .ui-ico{color:var(--accent); transition:transform .18s;}
+  .modal-back:hover{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft);}
+  .modal-back:hover .ui-ico{transform:translateX(-1.5px);}
+  .year-grid{display:flex; flex-direction:column; gap:10px;}
+  .year-wrap{
+    background:var(--yg-bg, var(--surface-2));
+    border:1px solid var(--line); border-radius:12px;
+    overflow:hidden;
+    transition:border-color .2s ease, box-shadow .2s ease, opacity .24s ease, max-height .3s ease, margin .24s ease;
+    max-height:1200px; opacity:1;
+  }
+  .year-wrap.hidden-year{
+    opacity:0; max-height:0; border-color:transparent; margin:0;
+    pointer-events:none;
+  }
+  .year-grid.focus-mode{gap:0;}
+  .year-inline-scripts{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .28s ease;
+  }
+  .year-wrap.showing-scripts .year-inline-scripts{grid-template-rows:1fr;}
+  .year-inline-scripts-inner{overflow:hidden;}
+  .year-scripts-pad{
+    padding:12px; border-top:1px solid var(--line);
+    background:var(--surface);
+  }
+  .year-scripts-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-bottom:10px; flex-wrap:wrap;
+  }
+  .year-scripts-title{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'Space Grotesk',sans-serif; font-size:14.5px; font-weight:600;
+  }
+  .year-scripts-title .ui-ico{color:var(--yg-border, var(--accent));}
+  .year-wrap.showing-scripts .year-folders{display:none;}
+  .year-wrap[data-year="2022"]{
+    --yg-grad:linear-gradient(135deg, #6366F1, #8B5CF6);
+    --yg-bg:linear-gradient(135deg, rgba(99,102,241,0.07), rgba(139,92,246,0.03)), var(--surface-2);
+    --yg-border:#6366F1;
+  }
+  .year-wrap[data-year="2023"]{
+    --yg-grad:linear-gradient(135deg, #0EA5E9, #10B981);
+    --yg-bg:linear-gradient(135deg, rgba(14,165,233,0.07), rgba(16,185,129,0.03)), var(--surface-2);
+    --yg-border:#0EA5E9;
+  }
+  .year-wrap[data-year="2024"]{
+    --yg-grad:linear-gradient(135deg, #4361EE, #7C3AED);
+    --yg-bg:linear-gradient(135deg, rgba(67,97,238,0.07), rgba(124,58,237,0.03)), var(--surface-2);
+    --yg-border:#4361EE;
+  }
+  .year-wrap[data-year="2025"]{
+    --yg-grad:linear-gradient(135deg, #A855F7, #EC4899);
+    --yg-bg:linear-gradient(135deg, rgba(168,85,247,0.07), rgba(236,72,153,0.03)), var(--surface-2);
+    --yg-border:#A855F7;
+  }
+  .year-wrap[data-year="2026"]{
+    --yg-grad:linear-gradient(135deg, #F59E0B, #F97316);
+    --yg-bg:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(249,115,22,0.03)), var(--surface-2);
+    --yg-border:#F59E0B;
+  }
+  [data-theme="day"] .year-wrap[data-year="2022"]{--yg-bg:linear-gradient(135deg, rgba(99,102,241,0.055), rgba(139,92,246,0.02)), var(--surface-2);}
+  [data-theme="day"] .year-wrap[data-year="2023"]{--yg-bg:linear-gradient(135deg, rgba(14,165,233,0.055), rgba(16,185,129,0.02)), var(--surface-2);}
+  [data-theme="day"] .year-wrap[data-year="2024"]{--yg-bg:linear-gradient(135deg, rgba(67,97,238,0.055), rgba(124,58,237,0.02)), var(--surface-2);}
+  [data-theme="day"] .year-wrap[data-year="2025"]{--yg-bg:linear-gradient(135deg, rgba(168,85,247,0.055), rgba(236,72,153,0.02)), var(--surface-2);}
+  [data-theme="day"] .year-wrap[data-year="2026"]{--yg-bg:linear-gradient(135deg, rgba(245,158,11,0.065), rgba(249,115,22,0.02)), var(--surface-2);}
+  .year-wrap:hover, .year-wrap.open{
+    border-color:var(--yg-border, var(--accent));
+  }
+  .year-wrap.open{
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  }
+  .year-btn{
+    width:100%; background:transparent; border:none; padding:14px 16px; cursor:pointer;
+    text-align:left; color:var(--ink); font-family:'Space Grotesk',sans-serif;
+    font-size:17px; font-weight:700; display:flex; align-items:center; justify-content:space-between;
+    transition:background-color .15s;
+  }
+  .year-btn > span:first-child{
+    background:var(--yg-grad, linear-gradient(135deg, var(--accent), var(--mint)));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .year-btn:hover{background:rgba(255,255,255,0.04);}
+  [data-theme="day"] .year-btn:hover{background:rgba(255,255,255,0.35);}
+  .year-meta{display:inline-flex; align-items:center; gap:8px;}
+  .year-count{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:400;
+    color:var(--muted);
+  }
+  .year-chev{
+    width:24px; height:24px; border-radius:7px;
+    border:1px solid var(--line); background:var(--surface); color:var(--yg-border, var(--accent));
+    display:inline-flex; align-items:center; justify-content:center;
+    transition:border-color .18s, background-color .18s, color .18s, transform .22s ease;
+  }
+  .year-wrap.open .year-chev{
+    border-color:transparent; background:var(--yg-grad, var(--accent)); color:#fff; transform:rotate(90deg);
+  }
+  .year-panel{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .26s ease;
+  }
+  .year-wrap.open .year-panel{grid-template-rows:1fr;}
+  .year-panel-inner{overflow:hidden;}
+  .year-folders{
+    display:flex; flex-direction:column; gap:8px;
+    padding:10px 12px 12px; border-top:1px solid var(--line);
+  }
+  .year-folders .folder-btn{
+    background:var(--surface); padding:11px 14px; border-radius:10px;
+  }
+  .script-list{
+    display:flex; flex-direction:column; gap:8px;
+    max-height:420px; overflow-y:auto; padding-right:4px;
+  }
+  .script-item{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--surface-2); text-decoration:none; color:var(--ink);
+    transition:border-color .15s, transform .15s;
+  }
+  .script-item:hover{border-color:var(--accent); transform:translateX(2px);}
+  .script-title{font-size:14px; font-weight:500;}
+  .script-meta{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
+    margin-top:2px;
+  }
+  .script-read{
+    display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent-ink);
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:5px 10px; white-space:nowrap; transition:border-color .18s, background-color .18s;
+  }
+  .script-read .ui-ico{color:var(--accent); transition:transform .18s;}
+  .script-item:hover .script-read{border-color:var(--accent); background:var(--accent-soft);}
+  .script-item:hover .script-read .ui-ico{transform:translateY(1.5px);}
+  .script-empty{color:var(--muted); font-size:13.5px; text-align:center; padding:18px 0;}
+  .folder-grid{display:flex; flex-direction:column; gap:10px;}
+  .folder-btn{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    width:100%; text-align:left; cursor:pointer; font-family:inherit;
+    padding:14px 16px; border-radius:12px; border:1px solid var(--line);
+    background:var(--surface-2); color:var(--ink);
+    transition:border-color .15s, transform .15s;
+  }
+  .folder-btn:hover{border-color:var(--accent); transform:translateX(2px);}
+  .folder-name{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:14.5px; font-weight:600; font-family:'Space Grotesk',sans-serif;
+  }
+  .folder-name .ui-ico{color:var(--accent);}
+  .folder-count{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); white-space:nowrap;
+  }
+  .folder-count .ui-ico{color:var(--accent); transition:transform .18s;}
+  .folder-btn:hover .folder-count .ui-ico{transform:translateX(2px);}
+  .script-search{
+    width:100%; margin-bottom:12px; padding:10px 13px; border-radius:10px;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    font-family:'Inter',sans-serif; font-size:13.5px; outline:none;
+    transition:border-color .15s;
+  }
+  .script-search:focus{border-color:var(--accent);}
 
   .skill-group{margin-bottom:16px;}
   .skill-group:last-child{margin-bottom:0;}
@@ -200,6 +439,8 @@
   .ach .t{font-size:14px;}
   .ach .y{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
 
+  .ui-ico{width:14px; height:14px; display:block; flex-shrink:0;}
+
   footer{text-align:center; padding:30px 0 0; color:var(--muted); font-size:12px; font-family:'JetBrains Mono',monospace;}
 
   @media(max-width:760px){
@@ -218,6 +459,7 @@
     .proj{padding:16px; gap:14px; align-items:flex-start;}
     .proj-image.portrait{width:88px;}
     .proj-image.landscape{width:130px;}
+    .year-grid{grid-template-columns:1fr;}
   }
 </style>
 </head>
@@ -294,7 +536,7 @@
               <p>An all-in-one mobile platform made with Flutter for pet owners to connect with other pet lovers, share moments, discover pet services like vets, salons, adoption, and marketplaces, and build a community, complete with a dedicated controller admin panel.</p>
               <div class="proj-tags"><span class="proj-tag">Dart</span><span class="proj-tag">Flutter</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Mobile App Dev</span><span class="proj-tag">API Integration</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Pet-Town" target="_blank" rel="noopener">View repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/Pet-Town" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <img class="proj-image portrait" src="assets/PetTown.png" alt="PetTown">
@@ -309,7 +551,7 @@
               <p>A companion mobile app built with Flutter for the smart pet collar I made for Microprocessors &amp; Microcontrollers Lab.</p>
               <div class="proj-tags"><span class="proj-tag">Dart</span><span class="proj-tag">Flutter</span><span class="proj-tag">JavaScript</span><span class="proj-tag">IoT</span><span class="proj-tag">API Integration</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Guardian-Collar" target="_blank" rel="noopener">View repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/Guardian-Collar" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <img class="proj-image portrait" src="assets/GuardianCollar.png" alt="Guardian-Collar">
@@ -324,8 +566,8 @@
               <p>An invisible desktop AI assistant powered by Gemini built on Python, talks only when prompted with a key, and gives answers based on what it sees on screen, and what my requests are. Built primarily for macOS and Windows.</p>
               <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Shell Scripting</span><span class="proj-tag">API Integration</span><span class="proj-tag">AI</span><span class="proj-tag">CSS</span><span class="proj-tag">macOS</span><span class="proj-tag">Windows</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Omni" target="_blank" rel="noopener">macOS repo &rarr;</a>
-                <a class="link" href="https://github.com/AfnanAnikk/Omni-Windows" target="_blank" rel="noopener">Windows repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/Omni" target="_blank" rel="noopener">macOS repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link" href="https://github.com/AfnanAnikk/Omni-Windows" target="_blank" rel="noopener">Windows repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:10px; flex-shrink:0; align-items:center; align-self:center;">
@@ -343,7 +585,7 @@
               <p>A web-based rendition of the classic UNO card game I made on TypeScript.</p>
               <div class="proj-tags"><span class="proj-tag">TypeScript</span><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JavaScript</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Last-Card-game" target="_blank" rel="noopener">View repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/Last-Card-game" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <img class="proj-image landscape" src="assets/LastMobile.png" alt="Last-Card-game">
@@ -358,7 +600,7 @@
               <p>A Flutter-based cross-platform rendition of the UNO-inspired Last Card game.</p>
               <div class="proj-tags"><span class="proj-tag">Dart</span><span class="proj-tag">Flutter</span><span class="proj-tag">Mobile App Dev</span><span class="proj-tag">Game Development</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Last-Card-Mobile-App" target="_blank" rel="noopener">View repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/Last-Card-Mobile-App" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <img class="proj-image landscape" src="assets/LastWeb.png" alt="Last-Card-game">
@@ -373,7 +615,7 @@
               <p>My first project - a trading card game developed in JavaFX for AOOP course.</p>
               <div class="proj-tags"><span class="proj-tag">Java</span><span class="proj-tag">JavaFX</span><span class="proj-tag">Game Development</span><span class="proj-tag">OOP</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/BattleSquares" target="_blank" rel="noopener">View repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/BattleSquares" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <img class="proj-image landscape" src="assets/BattleSquares.png" alt="BattleSquares">
@@ -388,7 +630,7 @@
               <p>Hand-designed the complete UI/UX for the PetTown platform in Figma as part of a SAD lab project.</p>
               <div class="proj-tags"><span class="proj-tag">Figma</span><span class="proj-tag">User Interface Design</span><span class="proj-tag">UI/UX Design</span></div>
               <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Pet-Town-UI-UX-Design" target="_blank" rel="noopener">View repo &rarr;</a>
+                <a class="link" href="https://github.com/AfnanAnikk/Pet-Town-UI-UX-Design" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
             <img class="proj-image landscape" src="assets/Figma.png" alt="Pet-Town-UI-UX-Design">
@@ -411,7 +653,6 @@
           <span class="t">Finalist | NSU NeuraHack Hackathon 2026</span>
           <span class="y">2026</span>
         </div>
-        
       </div>
 
       <div class="card">
@@ -425,6 +666,27 @@
           <div class="badge">Freelance</div>
         </div>
       </div>
+
+      <section class="journey-wrap" id="journey-wrap">
+        <button class="journey-card" id="open-scripts-modal" type="button" aria-expanded="false" aria-controls="journey-panel">
+          <div class="journey-card-left">
+            <h3>My Content Writing Journey</h3>
+            <span class="journey-years">2022–2026</span>
+          </div>
+          <span class="journey-arrow" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </button>
+        <div class="journey-panel" id="journey-panel">
+          <div class="journey-panel-inner">
+            <div class="journey-content">
+              <div class="journey-nav" id="journey-nav" style="display:none;">
+                <button class="modal-back" id="modal-back" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Years</button>
+                <h4 class="journey-nav-title" id="modal-title"></h4>
+              </div>
+              <div id="modal-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div class="card">
         <h2>Skills</h2>
@@ -471,7 +733,7 @@
         </div>
       </div>
 
-      <footer>Last updated Nov 24, 2026.</footer>
+      <footer>Last updated Dec 19, 2026.</footer>
 
     </main>
   </div>
@@ -508,6 +770,248 @@
       applyTheme(next);
       localStorage.setItem('portfolio-theme', next);
     });
+
+    // Script Archive Modal (Year -> Category Folder -> Downloadable Scripts)
+    const scriptsArchive = {"2022":{"Movie Recaps":[["Best Seller","My Content Writing Journey/2022/Movie Recaps/Best Seller.docx","DOCX"],["Black Mirror - Crocodile","My Content Writing Journey/2022/Movie Recaps/Black Mirror - Crocodile.docx","DOCX"],["Black Mirror - Fifteen Million Merits","My Content Writing Journey/2022/Movie Recaps/Black Mirror - Fifteen Million Merits.docx","DOCX"],["Black Mirror - Nosedive","My Content Writing Journey/2022/Movie Recaps/Black Mirror - Nosedive.docx","DOCX"],["Black Mirror s2e2 (White Bear)","My Content Writing Journey/2022/Movie Recaps/Black Mirror s2e2 (White Bear).docx","DOCX"],["Black Mirror s4e1 (USS Callister)","My Content Writing Journey/2022/Movie Recaps/Black Mirror s4e1 (USS Callister).docx","DOCX"],["Creepy (2016)","My Content Writing Journey/2022/Movie Recaps/Creepy (2016).docx","DOCX"],["Drishyam","My Content Writing Journey/2022/Movie Recaps/Drishyam.docx","DOCX"],["Eternal Sunshine of the Spotless Mind","My Content Writing Journey/2022/Movie Recaps/Eternal Sunshine of the Spotless Mind.docx","DOCX"],["Funny Games","My Content Writing Journey/2022/Movie Recaps/Funny Games.docx","DOCX"],["Hannibal Rising","My Content Writing Journey/2022/Movie Recaps/Hannibal Rising.docx","DOCX"],["Hwayi - A Monster Boy","My Content Writing Journey/2022/Movie Recaps/Hwayi - A Monster Boy.docx","DOCX"],["I Saw The Devil","My Content Writing Journey/2022/Movie Recaps/I Saw The Devil.docx","DOCX"],["Incendies","My Content Writing Journey/2022/Movie Recaps/Incendies.docx","DOCX"],["Mad Detective","My Content Writing Journey/2022/Movie Recaps/Mad Detective.docx","DOCX"],["Phone (2002)","My Content Writing Journey/2022/Movie Recaps/Phone (2002).docx","DOCX"],["Raw (2016)","My Content Writing Journey/2022/Movie Recaps/Raw (2016).docx","DOCX"],["Shifty (2008)","My Content Writing Journey/2022/Movie Recaps/Shifty (2008).docx","DOCX"],["Silmido","My Content Writing Journey/2022/Movie Recaps/Silmido.docx","DOCX"],["Soldier Boy (2019)","My Content Writing Journey/2022/Movie Recaps/Soldier Boy (2019).docx","DOCX"],["Tenkosei - Sayonara Anata (2007)","My Content Writing Journey/2022/Movie Recaps/Tenkosei - Sayonara Anata (2007).docx","DOCX"],["The Butterfly Effect","My Content Writing Journey/2022/Movie Recaps/The Butterfly Effect.docx","DOCX"],["The Feast","My Content Writing Journey/2022/Movie Recaps/The Feast.docx","DOCX"],["The Founder","My Content Writing Journey/2022/Movie Recaps/The Founder.docx","DOCX"],["The Recipe","My Content Writing Journey/2022/Movie Recaps/The Recipe.docx","DOCX"],["The Thinning","My Content Writing Journey/2022/Movie Recaps/The Thinning.docx","DOCX"],["V for Vendetta","My Content Writing Journey/2022/Movie Recaps/V for Vendetta.docx","DOCX"]]},"2023":{"Empty Note Recaps (AniNote)":[["Akashic Records Of Bastard Magic Instructor ep 1-12","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Akashic Records Of Bastard Magic Instructor ep 1-12.docx","DOCX"],["Am I Actually the Strongest ep 2","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Am I Actually the Strongest ep 2.docx","DOCX"],["Am I Actually the Strongest ep 3","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Am I Actually the Strongest ep 3.docx","DOCX"],["Am I Actually the Strongest Ep5","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Am I Actually the Strongest Ep5.docx","DOCX"],["Baki Hanma Ep 14-20","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Baki Hanma Ep 14-20.docx","DOCX"],["Baki Hanma s2 ep 1-4","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Baki Hanma s2 ep 1-4.docx","DOCX"],["Baki Hanma S2 Ep 5-13","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Baki Hanma S2 Ep 5-13.docx","DOCX"],["Dead Mount Death Play (Episode 7-8)","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Dead Mount Death Play (Episode 7-8).docx","DOCX"],["Dead Mount Death Play ep 1-3","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Dead Mount Death Play ep 1-3.docx","DOCX"],["Dead Mount Death Play ep 5-6","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Dead Mount Death Play ep 5-6.docx","DOCX"],["dead mount death play ep4","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/dead mount death play ep4.docx","DOCX"],["Eiyuu Kyoshitsu Ep 3","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Eiyuu Kyoshitsu Ep 3.docx","DOCX"],["Eiyuu Kyoushitsu Ep 1","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Eiyuu Kyoushitsu Ep 1.docx","DOCX"],["Helck Ep 2-4","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Helck Ep 2-4.docx","DOCX"],["Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou Episode 2","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou Episode 2.docx","DOCX"],["Kaiko sareta Ankoku Heishi ep 4 (2200 words)","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Kaiko sareta Ankoku Heishi ep 4 (2200 words).docx","DOCX"],["Kaminaki Sekai no Kamisama Katsudou ep 1-3","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Kaminaki Sekai no Kamisama Katsudou ep 1-3.docx","DOCX"],["Level 1 dakedo Unique Skill de Saikyou desu ep 3","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Level 1 dakedo Unique Skill de Saikyou desu ep 3.docx","DOCX"],["Mahou Shoujo Magical Destroyers ep 1-5","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Mahou Shoujo Magical Destroyers ep 1-5.docx","DOCX"],["Mashle ep 6","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Mashle ep 6.docx","DOCX"],["Nanatsu no Magen ga Shihai Suru ep 2","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Nanatsu no Magen ga Shihai Suru ep 2.docx","DOCX"],["Reikenzan Hoshikuzu-tachi no Utage ep 1-12","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Reikenzan Hoshikuzu-tachi no Utage ep 1-12.docx","DOCX"],["Sacrificial Princess and the King of Beasts ep 1","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Sacrificial Princess and the King of Beasts ep 1.docx","DOCX"],["Seija Musou Salaryman ep 1","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Seija Musou Salaryman ep 1.docx","DOCX"],["Summoned to Another World for a Second Time ep 2-5","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Summoned to Another World for a Second Time ep 2-5.docx","DOCX"],["Sweet Reincarnation Episode 7-9","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Sweet Reincarnation Episode 7-9.docx","DOCX"],["The Beginning After The End (Chapt 40-53)","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/The Beginning After The End (Chapt 40-53).docx","DOCX"],["The Beginning After The End (Chapt 40-58)","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/The Beginning After The End (Chapt 40-58).docx","DOCX"],["The Devil Is A Part-Timer Season 1 Recap","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/The Devil Is A Part-Timer Season 1 Recap.docx","DOCX"],["The Faraway Paladin ep 1-12","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/The Faraway Paladin ep 1-12.docx","DOCX"],["The Outcast Is Too Good At Martial Arts ep 5-13","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/The Outcast Is Too Good At Martial Arts ep 5-13.docx","DOCX"],["To Not Die ep 8-16","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/To Not Die ep 8-16.docx","DOCX"],["Viral Hit ep 2-15","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Viral Hit ep 2-15.docx","DOCX"],["Zettai Karen Children The Unlimited ep 4-12","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Zettai Karen Children The Unlimited ep 4-12.docx","DOCX"],["Zom 100 Episode 2","My Content Writing Journey/2023/Empty Note Recaps (AniNote)/Zom 100 Episode 2.docx","DOCX"]],"Manhwa & Manga Recaps":[["Death's Game ch 1","My Content Writing Journey/2023/Manhwa & Manga Recaps/Death's Game ch 1.docx","DOCX"],["Doom Breaker Chapter 13-27","My Content Writing Journey/2023/Manhwa & Manga Recaps/Doom Breaker Chapter 13-27.docx","DOCX"],["Evolution Begins With a Big Tree ch 1-10","My Content Writing Journey/2023/Manhwa & Manga Recaps/Evolution Begins With a Big Tree ch 1-10.docx","DOCX"],["I Regressed As The Duke ch 1-30","My Content Writing Journey/2023/Manhwa & Manga Recaps/I Regressed As The Duke ch 1-30.docx","DOCX"],["I regressed to my ruined family (Chapt 1-27)","My Content Writing Journey/2023/Manhwa & Manga Recaps/I regressed to my ruined family (Chapt 1-27).docx","DOCX"],["Infinite Mage ch. 21-40","My Content Writing Journey/2023/Manhwa & Manga Recaps/Infinite Mage ch. 21-40.docx","DOCX"],["Isekai Walking (chapter 1-10)","My Content Writing Journey/2023/Manhwa & Manga Recaps/Isekai Walking (chapter 1-10).docx","DOCX"],["Isekai Walking 13-24","My Content Writing Journey/2023/Manhwa & Manga Recaps/Isekai Walking 13-24.docx","DOCX"],["The Bully In-Charge ch 34-49","My Content Writing Journey/2023/Manhwa & Manga Recaps/The Bully In-Charge ch 34-49.docx","DOCX"]],"Movie Recaps":[["Black Panther - Wakanda Forever","My Content Writing Journey/2023/Movie Recaps/Black Panther - Wakanda Forever.docx","DOCX"],["Happy Gilmore","My Content Writing Journey/2023/Movie Recaps/Happy Gilmore.docx","DOCX"],["Hook (1991)","My Content Writing Journey/2023/Movie Recaps/Hook (1991).docx","DOCX"],["Iron Sky (Movie Recap)","My Content Writing Journey/2023/Movie Recaps/Iron Sky (Movie Recap).docx","DOCX"],["Malibu's Most Wanted","My Content Writing Journey/2023/Movie Recaps/Malibu's Most Wanted.docx","DOCX"],["Mission to Mars","My Content Writing Journey/2023/Movie Recaps/Mission to Mars.docx","DOCX"],["Shaolin Soccer","My Content Writing Journey/2023/Movie Recaps/Shaolin Soccer.docx","DOCX"],["Shazam! Fury of the Gods","My Content Writing Journey/2023/Movie Recaps/Shazam! Fury of the Gods.docx","DOCX"],["The Super Mario Bros. Movie (2023)","My Content Writing Journey/2023/Movie Recaps/The Super Mario Bros. Movie (2023).docx","DOCX"]]},"2024":{"Empty Note Recaps (AniNote)":[["A Nobody's Way to an Exploration Hero ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/A Nobody's Way to an Exploration Hero ep 1.docx","DOCX"],["A nobody's way up to an exploration hero ep 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/A nobody's way up to an exploration hero ep 2.docx","DOCX"],["A Nobodys way up to an Exploration hero ep 3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/A Nobodys way up to an Exploration hero ep 3.rtf","RTF"],["Assassin's Pride s1 ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Assassin's Pride s1 ep 1.rtf","RTF"],["Big Order Ep 1-5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Big Order Ep 1-5.docx","DOCX"],["Bleach ep 192","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Bleach ep 192.docx","DOCX"],["Bleach ep 193","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Bleach ep 193.rtf","RTF"],["Bleach Hueco Mondo Arc Pt.1 ep 138-141","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Bleach Hueco Mondo Arc Pt.1 ep 138-141.docx","DOCX"],["Bleach Hueco Mondo Arc Pt.2 ep 142-143","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Bleach Hueco Mondo Arc Pt.2 ep 142-143.docx","DOCX"],["Bleach Hueco Mondo Arc Pt.3 ep 144-145","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Bleach Hueco Mondo Arc Pt.3 ep 144-145.docx","DOCX"],["Bleach Hueco Mondo Arc Pt.4 ep 146-153","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Bleach Hueco Mondo Arc Pt.4 ep 146-153.rtf","RTF"],["Dan Da Dan ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Dan Da Dan ep 1.docx","DOCX"],["Death March to Parallel World Rhapsody ep 1-12","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Death March to Parallel World Rhapsody ep 1-12.docx","DOCX"],["Failure Frame ep 5 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Failure Frame ep 5 pt 2.docx","DOCX"],["Failure Frame Ep Seven Pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Failure Frame Ep Seven Pt 2.docx","DOCX"],["Goodby Dragon Life ep 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Goodby Dragon Life ep 2.docx","DOCX"],["Goodbye Dragon Life ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Goodbye Dragon Life ep 1.docx","DOCX"],["Goodbye Dragon Life ep 3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Goodbye Dragon Life ep 3.docx","DOCX"],["Hazurewaku ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Hazurewaku ep 1.docx","DOCX"],["Hazurewaku Ep 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Hazurewaku Ep 2.docx","DOCX"],["Hazurewaku ep 4 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Hazurewaku ep 4 pt 2.docx","DOCX"],["I Became the King by Picking Up Trash ep 1-5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I Became the King by Picking Up Trash ep 1-5.docx","DOCX"],["I parry everything ep 2 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I parry everything ep 2 pt 2.docx","DOCX"],["I parry Everything ep 5 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I parry Everything ep 5 pt 2.docx","DOCX"],["I parry Everything ep 6","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I parry Everything ep 6.docx","DOCX"],["I parry Everything ep 7","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I parry Everything ep 7.rtf","RTF"],["I Somehow Gotten Strong by Raising Skills Related to Farming ep 1-4","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I Somehow Gotten Strong by Raising Skills Related to Farming ep 1-4.docx","DOCX"],["I will parry Everything ep 1 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I will parry Everything ep 1 pt 2.docx","DOCX"],["I will parry Everything ep 3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I will parry Everything ep 3.docx","DOCX"],["I will parry Everything ep 4 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/I will parry Everything ep 4 pt 2.docx","DOCX"],["Island Part 2 ep 4,5,6","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Island Part 2 ep 4,5,6.docx","DOCX"],["Itachi Uchiha's Life (Character Lore)","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Itachi Uchiha's Life (Character Lore).docx","DOCX"],["Kaiju ep 10 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 10 pt 2.docx","DOCX"],["Kaiju ep 11 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 11 pt 2.docx","DOCX"],["Kaiju ep 4 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 4 pt 2.docx","DOCX"],["Kaiju ep 5 part 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 5 part 2.docx","DOCX"],["Kaiju ep 6 part 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 6 part 2.docx","DOCX"],["Kaiju ep 7 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 7 pt 2.docx","DOCX"],["Kaiju ep 8 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 8 pt 2.docx","DOCX"],["Kaiju ep 9 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kaiju ep 9 pt 2.docx","DOCX"],["Kara Lv2 ep 7 pt2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Kara Lv2 ep 7 pt2.docx","DOCX"],["Let This Grieving Soul Retire Ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Let This Grieving Soul Retire Ep 1.docx","DOCX"],["Let This Grieving Soul Retire ep 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Let This Grieving Soul Retire ep 2.docx","DOCX"],["Let This Grieving Soul Retire ep 3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Let This Grieving Soul Retire ep 3.docx","DOCX"],["Ling Yu Spirit Realm ep 1-10","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Ling Yu Spirit Realm ep 1-10.docx","DOCX"],["Loner Life In Another World ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Loner Life In Another World ep 1.docx","DOCX"],["Loner Life in Another World ep 10","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Loner Life in Another World ep 10.docx","DOCX"],["Loner Life In Another World ep 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Loner Life In Another World ep 2.docx","DOCX"],["Loner Life In Another World ep 3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Loner Life In Another World ep 3.docx","DOCX"],["Loner Life In another World ep 4","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Loner Life In another World ep 4.docx","DOCX"],["Lv 2 Kara cheat ep 5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv 2 Kara cheat ep 5.docx","DOCX"],["Lv2 Kara Cheat ep 11 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv2 Kara Cheat ep 11 pt 2.docx","DOCX"],["Lv2 Kara Cheat ep 4","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv2 Kara Cheat ep 4.docx","DOCX"],["Lv2 Kara cheat ep 6","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv2 Kara cheat ep 6.docx","DOCX"],["Lv2 Kara Cheat ep 8 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv2 Kara Cheat ep 8 pt 2.docx","DOCX"],["Lv2 Kara Cheat ep 9 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv2 Kara Cheat ep 9 pt 2.docx","DOCX"],["Lv2 Kara Cheat ep10 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Lv2 Kara Cheat ep10 pt 2.docx","DOCX"],["Madougashi Dahliya ep 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Madougashi Dahliya ep 2.docx","DOCX"],["Mahou Sensou s1 ep 1-12","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Mahou Sensou s1 ep 1-12.docx","DOCX"],["Mashle ep 6","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Mashle ep 6.docx","DOCX"],["Mecha Ude ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Mecha Ude ep 1.docx","DOCX"],["Misfits ep 5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Misfits ep 5.docx","DOCX"],["Naruto Shippuden (from ep 243)","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Naruto Shippuden (from ep 243).docx","DOCX"],["Naruto Shippuden ep 1-2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Naruto Shippuden ep 1-2.docx","DOCX"],["No Longer Allowed In Another World Ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/No Longer Allowed In Another World Ep 1.docx","DOCX"],["One Punch Man - Martial Arts Tournament","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/One Punch Man - Martial Arts Tournament.docx","DOCX"],["Parasyte The Maxim Season 1 ep 1-24","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Parasyte The Maxim Season 1 ep 1-24.docx","DOCX"],["Quanzhi Fashi Ep 1-3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Quanzhi Fashi Ep 1-3.docx","DOCX"],["Quanzhi Fashi Ep 4-6","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Quanzhi Fashi Ep 4-6.docx","DOCX"],["Raising Children While Being an Adventurer ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Raising Children While Being an Adventurer ep 1.docx","DOCX"],["Re Monster eep 5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster eep 5.docx","DOCX"],["Re Monster ep 10 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster ep 10 pt 2.docx","DOCX"],["Re Monster ep 11 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster ep 11 pt 2.docx","DOCX"],["Re Monster ep 12 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster ep 12 pt 2.docx","DOCX"],["RE Monster ep 5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/RE Monster ep 5.docx","DOCX"],["Re Monster ep 6","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster ep 6.rtf","RTF"],["Re Monster ep 7","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster ep 7.docx","DOCX"],["Re Monster Ep 8","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster Ep 8.docx","DOCX"],["Re Monster ep 9 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Re Monster ep 9 pt 2.docx","DOCX"],["Reborn As A Monster ep 1-16","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Reborn As A Monster ep 1-16.docx","DOCX"],["Samurai Harem ep 1-3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Samurai Harem ep 1-3.docx","DOCX"],["Shinmai Ossan ep 1 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Shinmai Ossan ep 1 pt 2.docx","DOCX"],["Shinmai Ossan ep 2 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Shinmai Ossan ep 2 pt 2.docx","DOCX"],["Shinmai Ossan ep 3","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Shinmai Ossan ep 3.docx","DOCX"],["Shinmai Ossan ep 5 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Shinmai Ossan ep 5 pt 2.docx","DOCX"],["Shy s2 Ep1 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Shy s2 Ep1 pt 2.docx","DOCX"],["The Healer Who Was Banished ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/The Healer Who Was Banished ep 1.docx","DOCX"],["The Misfit of Demon King Season 3 Ep 1,2,3,4","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/The Misfit of Demon King Season 3 Ep 1,2,3,4.docx","DOCX"],["The Most Notorious Talker ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/The Most Notorious Talker ep 1.docx","DOCX"],["The New Gate ep 4","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/The New Gate ep 4.docx","DOCX"],["The Strongest Sage with the Weakest Crest ep 1-12","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/The Strongest Sage with the Weakest Crest ep 1-12.docx","DOCX"],["Viral Hit ep 7 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Viral Hit ep 7 pt 2.docx","DOCX"],["Viral Hit ep 8 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Viral Hit ep 8 pt 2.docx","DOCX"],["Viral Hit pt2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Viral Hit pt2.docx","DOCX"],["Why nobody Remembers my World ep 1","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Why nobody Remembers my World ep 1.docx","DOCX"],["Why Nobody Remembers My World ep 2 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Why Nobody Remembers My World ep 2 pt 2.doc","DOC"],["Why Nobody Remembers My World ep 3 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Why Nobody Remembers My World ep 3 pt 2.docx","DOCX"],["Why Nobody Remembers My World ep 5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Why Nobody Remembers My World ep 5.rtf","RTF"],["Wind Breaker ep 1,2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Wind Breaker ep 1,2.docx","DOCX"],["Wind Breaker ep 8","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Wind Breaker ep 8.docx","DOCX"],["Yozakura ep 9 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura ep 9 pt 2.rtf","RTF"],["Yozakura Family ep 10 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura Family ep 10 pt 2.docx","DOCX"],["Yozakura Family ep 2-4","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura Family ep 2-4.docx","DOCX"],["Yozakura Family ep 5","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura Family ep 5.docx","DOCX"],["Yozakura Family Ep 7","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura Family Ep 7.docx","DOCX"],["Yozakura Family ep 8 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura Family ep 8 pt 2.docx","DOCX"],["Yozakura family ep 9 pt 2","My Content Writing Journey/2024/Empty Note Recaps (AniNote)/Yozakura family ep 9 pt 2.docx","DOCX"]],"Football Commentary Scripts":[["Spain vs. Germany (Euro 2024 Quarter Finals)","My Content Writing Journey/2024/Football Commentary Scripts/Spain vs. Germany (Euro 2024 Quarter Finals).docx","DOCX"]],"Manhwa & Manga Recaps":[["Age of Terror ch 1","My Content Writing Journey/2024/Manhwa & Manga Recaps/Age of Terror ch 1.docx","DOCX"],["Bleach Manga chapter 629-634","My Content Writing Journey/2024/Manhwa & Manga Recaps/Bleach Manga chapter 629-634.docx","DOCX"],["New Army ch 1-17","My Content Writing Journey/2024/Manhwa & Manga Recaps/New Army ch 1-17.docx","DOCX"],["New Army ch 18-28","My Content Writing Journey/2024/Manhwa & Manga Recaps/New Army ch 18-28.docx","DOCX"],["New Army ch 29-30","My Content Writing Journey/2024/Manhwa & Manga Recaps/New Army ch 29-30.docx","DOCX"],["Rooftop Swordmaster ch 1-19","My Content Writing Journey/2024/Manhwa & Manga Recaps/Rooftop Swordmaster ch 1-19.docx","DOCX"],["The Isekai Returnee is Too OP for the Modern World ch 1-4","My Content Writing Journey/2024/Manhwa & Manga Recaps/The Isekai Returnee is Too OP for the Modern World ch 1-4.docx","DOCX"],["Zombie no Arifureta ch 14","My Content Writing Journey/2024/Manhwa & Manga Recaps/Zombie no Arifureta ch 14.docx","DOCX"]]},"2025":{"Empty Note Recaps (AniNote)":[["A Gatherer's Adventure ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/A Gatherer's Adventure ep 3 pt 1.rtf","RTF"],["A Gatherer's Adventure ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/A Gatherer's Adventure ep 4 pt 1.rtf","RTF"],["A Gatherer's Adventure ep 5-6","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/A Gatherer's Adventure ep 5-6.rtf","RTF"],["A Gatherer's Adventure in Isekai ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/A Gatherer's Adventure in Isekai ep 1.rtf","RTF"],["A Gatherer's Adventure in Isekai ep 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/A Gatherer's Adventure in Isekai ep 2.rtf","RTF"],["A wild Last Boss Appeared ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/A wild Last Boss Appeared ep 1.rtf","RTF"],["Apocalypse Bringer ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Apocalypse Bringer ep 1 pt 1.rtf","RTF"],["Apocalypse Bringer ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Apocalypse Bringer ep 2 pt 1.rtf","RTF"],["Apocalypse Bringer ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Apocalypse Bringer ep 3 pt 1.rtf","RTF"],["Apocalypse Bringer ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Apocalypse Bringer ep 4 pt 1.rtf","RTF"],["Atelier Meister ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 1.docx","DOCX"],["Atelier Meister ep 1-12 (FIRST HALF)","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 1-12 (FIRST HALF).rtf","RTF"],["Atelier Meister ep 10 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 10 pt 1.rtf","RTF"],["Atelier Meister ep 11 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 11 pt 1.rtf","RTF"],["Atelier Meister ep 12 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 12 pt 1.rtf","RTF"],["Atelier Meister ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 2 pt 1.rtf","RTF"],["Atelier Meister ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 3 pt 1.rtf","RTF"],["Atelier Meister ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 4 pt 1.rtf","RTF"],["Atelier Meister ep 5 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 5 pt 1.rtf","RTF"],["Atelier Meister ep 6 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 6 pt 1.rtf","RTF"],["Atelier Meister ep 7 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 7 pt 1.rtf","RTF"],["Atelier Meister ep 8 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 8 pt 1.rtf","RTF"],["Atelier Meister ep 9 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Atelier Meister ep 9 pt 1.rtf","RTF"],["Beheneko ep 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Beheneko ep 2.docx","DOCX"],["Bem ep 1-12","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Bem ep 1-12.rtf","RTF"],["Bogus Skill Fruit Master ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Bogus Skill Fruit Master ep 1.rtf","RTF"],["Bogus Skill Fruit Master ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Bogus Skill Fruit Master ep 2 pt 1.rtf","RTF"],["Botsuraku Ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Botsuraku Ep 1.docx","DOCX"],["Botsuraku ep 4","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Botsuraku ep 4.docx","DOCX"],["Botsuraku Episode 3","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Botsuraku Episode 3.docx","DOCX"],["Campfire Cooking ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Campfire Cooking ep 3 pt 1.rtf","RTF"],["Campfire Cooking In Another World s2 ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Campfire Cooking In Another World s2 ep 1.rtf","RTF"],["Campfire Cooking In Another world s2 ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Campfire Cooking In Another world s2 ep 2 pt 1.rtf","RTF"],["Clevatess ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Clevatess ep 1.rtf","RTF"],["Clevatess ep 12 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Clevatess ep 12 pt 1.rtf","RTF"],["Clevatess ep 12 short ver","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Clevatess ep 12 short ver.rtf","RTF"],["Clevatess ep 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Clevatess ep 2.rtf","RTF"],["Clevatess ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Clevatess ep 3 pt 1.rtf","RTF"],["Clevatess ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Clevatess ep 4 pt 1.rtf","RTF"],["Daily Life of Immortal King 5 ep 1-2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Daily Life of Immortal King 5 ep 1-2.rtfd","RTFD"],["Daily Life of Immortal King s5 ep 1-2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Daily Life of Immortal King s5 ep 1-2.rtf","RTF"],["Devouring System ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Devouring System ep 1.rtf","RTF"],["Evil Lord ep 10","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Evil Lord ep 10.rtf","RTF"],["Evil Lord ep 12 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Evil Lord ep 12 pt 1.rtf","RTF"],["Evil Lord ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Evil Lord ep 4 pt 1.rtf","RTF"],["Evil Lord ep 5 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Evil Lord ep 5 pt 1.rtf","RTF"],["Evil Lord ep 6 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Evil Lord ep 6 pt 1.rtf","RTF"],["Evil Lord ep 7, 8","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Evil Lord ep 7, 8.rtf","RTF"],["For the Strongest Dragon chapt 1-12","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/For the Strongest Dragon chapt 1-12.rtf","RTF"],["Fruitmaster ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Fruitmaster ep 3 pt 1.docx","DOCX"],["Fruitmaster ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Fruitmaster ep 4 pt 1.docx","DOCX"],["Fruitmaster ep2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Fruitmaster ep2 pt 1.docx","DOCX"],["Gachiakuta ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Gachiakuta ep 1.rtf","RTF"],["Gachiakuta ep 10 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Gachiakuta ep 10 pt 1.rtf","RTF"],["Gachiakuta ep 10 short ver","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Gachiakuta ep 10 short ver.rtf","RTF"],["Gachiakuta ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Gachiakuta ep 2 pt 1.rtf","RTF"],["Gachiakuta ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Gachiakuta ep 3 pt 1.rtf","RTF"],["Gachiakuta ep 4-5","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Gachiakuta ep 4-5.rtf","RTF"],["Greatest Alchemist ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Greatest Alchemist ep 3 pt 1.docx","DOCX"],["Greatest Alchemist ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Greatest Alchemist ep 4 pt 1.docx","DOCX"],["Headhunted to Another World ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Headhunted to Another World ep 1.docx","DOCX"],["Hell Teacher ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Hell Teacher ep 1.rtf","RTF"],["Hero Without a Class ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Hero Without a Class ep 2 pt 1.rtf","RTF"],["Hero Without a class ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Hero Without a class ep 4 pt 1.rtf","RTF"],["Hero Without a Class ep 5 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Hero Without a Class ep 5 pt 1.rtf","RTF"],["Hero Without a Class ep 6","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Hero Without a Class ep 6.rtf","RTF"],["Hero Without a Class ep 7","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Hero Without a Class ep 7.rtf","RTF"],["I'm the Evil Lord ep 1-2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/I'm the Evil Lord ep 1-2.docx","DOCX"],["I'm the Evil Lord ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/I'm the Evil Lord ep 3 pt 1.docx","DOCX"],["Kaiju ep 12 pt 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kaiju ep 12 pt 2.docx","DOCX"],["Kaiju No 8 S2 ep 2-4","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kaiju No 8 S2 ep 2-4.rtf","RTF"],["Kaiju s2 ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kaiju s2 ep 1 pt 1.rtf","RTF"],["Kanteishi ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kanteishi ep 1 pt 1.docx","DOCX"],["Kanteishi ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kanteishi ep 2 pt 1.docx","DOCX"],["Kanteishi ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kanteishi ep 3 pt 1.docx","DOCX"],["Kijin Gentoshou ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Kijin Gentoshou ep 1 pt 1.rtf","RTF"],["Lord of Mysteries ep 1-7","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Lord of Mysteries ep 1-7.rtf","RTF"],["Lord of Mysteries ep 8","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Lord of Mysteries ep 8.rtf","RTF"],["Lord of Mysteries s1 (Season 1 Recap)","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Lord of Mysteries s1 (Season 1 Recap).rtf","RTF"],["Magic Maker ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Magic Maker ep 1 pt 1.docx","DOCX"],["Magic Maker Ep 1 pt 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Magic Maker Ep 1 pt 2.docx","DOCX"],["Magic Maker ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Magic Maker ep 2 pt 1.docx","DOCX"],["My Gift Lvl 9999 Unlimited Gacha ep 1-6","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/My Gift Lvl 9999 Unlimited Gacha ep 1-6.rtf","RTF"],["My Status As An Assassin ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/My Status As An Assassin ep 1.rtf","RTF"],["My Status As An Assassin ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/My Status As An Assassin ep 3 pt 1.rtf","RTF"],["My Status As An Assassin ep 4","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/My Status As An Assassin ep 4.rtf","RTF"],["My Status As An Assassin ep 5","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/My Status As An Assassin ep 5.rtf","RTF"],["My Status As An Assassin ep 6","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/My Status As An Assassin ep 6.rtf","RTF"],["Old Country Bumpkin ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Old Country Bumpkin ep 1 pt 1.rtf","RTF"],["Old Country Bumpkin ep 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Old Country Bumpkin ep 2.rtf","RTF"],["Old Country Bumpkin ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Old Country Bumpkin ep 3 pt 1.rtf","RTF"],["Old Country bumpkin ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Old Country bumpkin ep 4 pt 1.rtf","RTF"],["Online Game - I Stayed Idle For A Million Years ep 1-8","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Online Game - I Stayed Idle For A Million Years ep 1-8.rtf","RTF"],["Online Shopper ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Online Shopper ep 1 pt 1.docx","DOCX"],["Online Shopper ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Online Shopper ep 2 pt 1.docx","DOCX"],["Record of Ragnarok s3 ep 1-8","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Record of Ragnarok s3 ep 1-8.rtf","RTF"],["Redo of Healer (Bangla)","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Redo of Healer (Bangla).rtf","RTF"],["Scooped By An S Ranked Adventurer ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Scooped By An S Ranked Adventurer ep 1 pt 1.rtf","RTF"],["Scooped Up By An S Ranked Adventurer ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Scooped Up By An S Ranked Adventurer ep 2 pt 1.rtf","RTF"],["Scooped Up By An S Ranked Adventurer ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Scooped Up By An S Ranked Adventurer ep 3 pt 1.rtf","RTF"],["Scooped Up By An S Ranked Adventurer ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Scooped Up By An S Ranked Adventurer ep 4 pt 1.rtf","RTF"],["Scooped Up ep 11","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Scooped Up ep 11.rtf","RTF"],["Tales of Zestiria the X ep 0-5","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tales of Zestiria the X ep 0-5.rtf","RTF"],["TBATE ep 10","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 10.rtf","RTF"],["TBATE ep 11","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 11.rtf","RTF"],["TBATE ep 12","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 12.rtf","RTF"],["TBATE ep 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 2.rtf","RTF"],["TBATE ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 3 pt 1.rtf","RTF"],["TBATE ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 4 pt 1.rtf","RTF"],["TBATE ep 5 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 5 pt 1.rtf","RTF"],["TBATE ep 6 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 6 pt 1.rtf","RTF"],["TBATE ep 7 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 7 pt 1.rtf","RTF"],["TBATE ep 8 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 8 pt 1.rtf","RTF"],["TBATE ep 9 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE ep 9 pt 1.rtf","RTF"],["TBATE Recap Fun ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/TBATE Recap Fun ep 1.rtf","RTF"],["Teogonia ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Teogonia ep 1.docx","DOCX"],["Terra Formars Ep 1-7","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Terra Formars Ep 1-7.rtf","RTF"],["The All Devouring Whale ep 1-2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The All Devouring Whale ep 1-2.rtf","RTF"],["The Banished Court Magician ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Banished Court Magician ep 1.rtf","RTF"],["The Banished Court Magician ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Banished Court Magician ep 3 pt 1.rtf","RTF"],["The Demon King who Lost His Job ep 1-12","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Demon King who Lost His Job ep 1-12.rtf","RTF"],["The Demon King who Lost His Job ep 13-26","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Demon King who Lost His Job ep 13-26.rtf","RTF"],["The Greatest Alchemist ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Greatest Alchemist ep 2 pt 1.docx","DOCX"],["The Greatest Alchemist of All Time ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Greatest Alchemist of All Time ep 1.docx","DOCX"],["The Shy Hero and The Assassin ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Shy Hero and The Assassin ep 2 pt 1.rtf","RTF"],["The Shy Hero and The Assassin Priincesses ep 7 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Shy Hero and The Assassin Priincesses ep 7 pt 1.rtf","RTF"],["The Shy Hero and The Assassin Princesses ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Shy Hero and The Assassin Princesses ep 1 pt 1.rtf","RTF"],["The Shy Hero and The Assassin Princesses ep 2 pt 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Shy Hero and The Assassin Princesses ep 2 pt 2.rtf","RTF"],["The Shy Hero and The Assassin Princesses ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Shy Hero and The Assassin Princesses ep 3 pt 1.rtf","RTF"],["The Water Magician ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Water Magician ep 1 pt 1.rtf","RTF"],["The Water Magician ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Water Magician ep 2 pt 1.rtf","RTF"],["The Water Magician ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Water Magician ep 3 pt 1.rtf","RTF"],["The Water Magician ep 5 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Water Magician ep 5 pt 1.rtf","RTF"],["The Water Magician ep 6 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Water Magician ep 6 pt 1.rtf","RTF"],["The Water Magician s1 ep 1-10","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/The Water Magician s1 ep 1-10.rtf","RTF"],["They Shy hero and The Assassin Princesses ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/They Shy hero and The Assassin Princesses ep 4 pt 1.rtf","RTF"],["Tougen Anki ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tougen Anki ep 1 pt 1.rtf","RTF"],["Tougen Anki ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tougen Anki ep 3 pt 1.rtf","RTF"],["Tougen Anki ep 5","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tougen Anki ep 5.rtf","RTF"],["Tougen Anki ep 6 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tougen Anki ep 6 pt 1.rtf","RTF"],["Tsukyote ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tsukyote ep 2 pt 1.rtf","RTF"],["Tsukyote ep 6","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tsukyote ep 6.rtf","RTF"],["Tsukyote ep 7 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tsukyote ep 7 pt 1.rtf","RTF"],["Tsuyokute ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tsuyokute ep 1.rtf","RTF"],["Tsuyokute ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tsuyokute ep 3 pt 1.rtf","RTF"],["Tsuyokute ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Tsuyokute ep 4 pt 1.rtf","RTF"],["Uglymug Epic Fighter ep 1 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Uglymug Epic Fighter ep 1 pt 1.rtf","RTF"],["Uglymug Epic Fighter ep 2 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Uglymug Epic Fighter ep 2 pt 1.rtf","RTF"],["Uglymug Epic Fighter ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Uglymug Epic Fighter ep 3 pt 1.rtf","RTF"],["water magician ep 10","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/water magician ep 10.rtf","RTF"],["Yami Healer ep 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Yami Healer ep 1.docx","DOCX"],["Yami Healer ep 2","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Yami Healer ep 2.rtf","RTF"],["Yami Healer ep 2 (Part 2)","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Yami Healer ep 2 (Part 2).docx","DOCX"],["Yami Healer ep 3 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Yami Healer ep 3 pt 1.rtf","RTF"],["Yami Healer ep 4 pt 1","My Content Writing Journey/2025/Empty Note Recaps (AniNote)/Yami Healer ep 4 pt 1.rtf","RTF"]],"Manhwa & Manga Recaps":[["9999 Luck chpt 1-4","My Content Writing Journey/2025/Manhwa & Manga Recaps/9999 Luck chpt 1-4.rtf","RTF"],["A Dragonslayer's Peerless Regression ch 1-7","My Content Writing Journey/2025/Manhwa & Manga Recaps/A Dragonslayer's Peerless Regression ch 1-7.docx","DOCX"],["A Dragonslayers Peerless Regression pt 2","My Content Writing Journey/2025/Manhwa & Manga Recaps/A Dragonslayers Peerless Regression pt 2.docx","DOCX"],["Breakers chpt 1-4","My Content Writing Journey/2025/Manhwa & Manga Recaps/Breakers chpt 1-4.rtf","RTF"],["Call Me Master ch 1-24","My Content Writing Journey/2025/Manhwa & Manga Recaps/Call Me Master ch 1-24.docx","DOCX"],["Dangerous Dungeon Escape chpt 1-10","My Content Writing Journey/2025/Manhwa & Manga Recaps/Dangerous Dungeon Escape chpt 1-10.docx","DOCX"],["Destined Killer ch 1-3","My Content Writing Journey/2025/Manhwa & Manga Recaps/Destined Killer ch 1-3.rtf","RTF"],["Detective's Demon Record chpt 1-5","My Content Writing Journey/2025/Manhwa & Manga Recaps/Detective's Demon Record chpt 1-5.rtf","RTF"],["Evil Lord Manga chapter 1-10","My Content Writing Journey/2025/Manhwa & Manga Recaps/Evil Lord Manga chapter 1-10.rtf","RTF"],["Friend Counter chpt 1-3","My Content Writing Journey/2025/Manhwa & Manga Recaps/Friend Counter chpt 1-3.rtf","RTF"],["I Divorced My Wife ch 1-3","My Content Writing Journey/2025/Manhwa & Manga Recaps/I Divorced My Wife ch 1-3.rtf","RTF"],["Kamisama Ni Kago 2 Nin Bun Moraimashita ch 1-11","My Content Writing Journey/2025/Manhwa & Manga Recaps/Kamisama Ni Kago 2 Nin Bun Moraimashita ch 1-11.docx","DOCX"],["Kouryakuhon chpt 1-10","My Content Writing Journey/2025/Manhwa & Manga Recaps/Kouryakuhon chpt 1-10.docx","DOCX"],["Oversummoned, Overpowered, and Over It! ch 1","My Content Writing Journey/2025/Manhwa & Manga Recaps/Oversummoned, Overpowered, and Over It! ch 1.rtf","RTF"],["School Life of Earth Leader ch 1-4","My Content Writing Journey/2025/Manhwa & Manga Recaps/School Life of Earth Leader ch 1-4.docx","DOCX"],["Steel Eating Player chpt 36-51","My Content Writing Journey/2025/Manhwa & Manga Recaps/Steel Eating Player chpt 36-51.rtf","RTF"],["The Chosen SSS Rank chpt 1-7","My Content Writing Journey/2025/Manhwa & Manga Recaps/The Chosen SSS Rank chpt 1-7.rtf","RTF"],["The Concept Grasping Magical Genius chapter 1-3","My Content Writing Journey/2025/Manhwa & Manga Recaps/The Concept Grasping Magical Genius chapter 1-3.rtf","RTF"],["The Concept Grasping Magical Genius chpt 10-12","My Content Writing Journey/2025/Manhwa & Manga Recaps/The Concept Grasping Magical Genius chpt 10-12.rtf","RTF"],["The Eldest Son of the Marquis House is a Martial Artist chpt 1-7","My Content Writing Journey/2025/Manhwa & Manga Recaps/The Eldest Son of the Marquis House is a Martial Artist chpt 1-7.rtf","RTF"],["The Heir of Ancient Artifact chpt 1-4","My Content Writing Journey/2025/Manhwa & Manga Recaps/The Heir of Ancient Artifact chpt 1-4.docx","DOCX"],["The Magic Sword Saint ch 1-6","My Content Writing Journey/2025/Manhwa & Manga Recaps/The Magic Sword Saint ch 1-6.docx","DOCX"]],"Movie Recaps":[["A.I. Artificial Intelligence","My Content Writing Journey/2025/Movie Recaps/A.I. Artificial Intelligence.docx","DOCX"],["Demon Slayer - Infinity Castle (Movie Recap)","My Content Writing Journey/2025/Movie Recaps/Demon Slayer - Infinity Castle (Movie Recap).rtf","RTF"]]},"2026":{"Empty Note Recaps (AniNote)":[["Black Clover ep 13-24","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Black Clover ep 13-24.rtf","RTF"],["Black Clover s1 ep 1-12","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Black Clover s1 ep 1-12.rtf","RTF"],["Hell Mode ep 1 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Hell Mode ep 1 pt 1.rtf","RTF"],["Hell Mode ep 2","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Hell Mode ep 2.rtf","RTF"],["Hell's Paradise s2 ep1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Hell's Paradise s2 ep1.rtf","RTF"],["Kizoku Tensei ep 1 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Kizoku Tensei ep 1 pt 1.rtf","RTF"],["Kizoku Tensei ep 2 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Kizoku Tensei ep 2 pt 1.rtf","RTF"],["Kunon The Sorcerer Can See ep 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Kunon The Sorcerer Can See ep 1.rtf","RTF"],["Kunon The Sorcerer Can See ep 3 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Kunon The Sorcerer Can See ep 3 pt 1.rtf","RTF"],["Naruto ep 1-12","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Naruto ep 1-12.rtf","RTF"],["Omagoto ep 1 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Omagoto ep 1 pt 1.rtf","RTF"],["Sentenced to be a Hero ep 1 pt1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Sentenced to be a Hero ep 1 pt1.rtf","RTF"],["TBATE ep 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/TBATE ep 1.rtf","RTF"],["Tensei Shitara Dragon no Tamago datta ep 2 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Tensei Shitara Dragon no Tamago datta ep 2 pt 1.rtf","RTF"],["Tomb Raider King ep 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Tomb Raider King ep 1.docx","DOCX"],["Wistoria and Sword ep 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Wistoria and Sword ep 1.rtf","RTF"],["Yuusha party ni Kawaii ep 1 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Yuusha party ni Kawaii ep 1 pt 1.rtf","RTF"],["Yuusha Party wo Oidasareta ep 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Yuusha Party wo Oidasareta ep 1.rtf","RTF"],["Yuusha Party wo Oidasareta ep 2 pt 1","My Content Writing Journey/2026/Empty Note Recaps (AniNote)/Yuusha Party wo Oidasareta ep 2 pt 1.rtf","RTF"]],"Football Commentary Scripts":[["Germany vs Paraguay","My Content Writing Journey/2026/Football Commentary Scripts/Germany vs Paraguay.docx","DOCX"],["Haaland Meme","My Content Writing Journey/2026/Football Commentary Scripts/Haaland Meme.docx","DOCX"],["Portugal vs Colombia","My Content Writing Journey/2026/Football Commentary Scripts/Portugal vs Colombia.docx","DOCX"],["Turkey vs USA","My Content Writing Journey/2026/Football Commentary Scripts/Turkey vs USA.docx","DOCX"]],"Movie Recaps":[["Cold Meat Recap","My Content Writing Journey/2026/Movie Recaps/Cold Meat Recap.docx","DOCX"],["Ghosts of War","My Content Writing Journey/2026/Movie Recaps/Ghosts of War.rtf","RTF"],["The Devil Below","My Content Writing Journey/2026/Movie Recaps/The Devil Below.docx","DOCX"],["The Intouchables","My Content Writing Journey/2026/Movie Recaps/The Intouchables.rtf","RTF"],["The Quiet Hour","My Content Writing Journey/2026/Movie Recaps/The Quiet Hour.docx","DOCX"]],"Zack D Films Style Scripts":[["1 Grandpa vs 100 Angry Ducks","My Content Writing Journey/2026/Zack D Films Style Scripts/1 Grandpa vs 100 Angry Ducks.docx","DOCX"],["A Bubble Caused A Massive Disaster","My Content Writing Journey/2026/Zack D Films Style Scripts/A Bubble Caused A Massive Disaster.docx","DOCX"],["Can A Bulletproof Vest Stop a Missile","My Content Writing Journey/2026/Zack D Films Style Scripts/Can A Bulletproof Vest Stop a Missile.docx","DOCX"],["Can You Beat a Cheetah","My Content Writing Journey/2026/Zack D Films Style Scripts/Can You Beat a Cheetah.docx","DOCX"],["Can You Dodge a Bullet","My Content Writing Journey/2026/Zack D Films Style Scripts/Can You Dodge a Bullet.docx","DOCX"],["Can You Save Your Falling Friend","My Content Writing Journey/2026/Zack D Films Style Scripts/Can You Save Your Falling Friend.docx","DOCX"],["Car vs Boulder","My Content Writing Journey/2026/Zack D Films Style Scripts/Car vs Boulder.docx","DOCX"],["Charging Your Phone Using IShowSpeed","My Content Writing Journey/2026/Zack D Films Style Scripts/Charging Your Phone Using IShowSpeed.docx","DOCX"],["Climbing To The Moon","My Content Writing Journey/2026/Zack D Films Style Scripts/Climbing To The Moon.docx","DOCX"],["Feastables Making Process Explained","My Content Writing Journey/2026/Zack D Films Style Scripts/Feastables Making Process Explained.docx","DOCX"],["Flying Across The Grand Canyon","My Content Writing Journey/2026/Zack D Films Style Scripts/Flying Across The Grand Canyon.docx","DOCX"],["Frozen Poop Destroyed Everything","My Content Writing Journey/2026/Zack D Films Style Scripts/Frozen Poop Destroyed Everything.docx","DOCX"],["Get Rich From Amazon","My Content Writing Journey/2026/Zack D Films Style Scripts/Get Rich From Amazon.docx","DOCX"],["Get Rich From Starbucks","My Content Writing Journey/2026/Zack D Films Style Scripts/Get Rich From Starbucks.docx","DOCX"],["Get Rich If you Live Next To Hospital","My Content Writing Journey/2026/Zack D Films Style Scripts/Get Rich If you Live Next To Hospital.docx","DOCX"],["Get Rich If You Live Next To School","My Content Writing Journey/2026/Zack D Films Style Scripts/Get Rich If You Live Next To School.docx","DOCX"],["Getting Out of a You Too Situation","My Content Writing Journey/2026/Zack D Films Style Scripts/Getting Out of a You Too Situation.docx","DOCX"],["He Pulled an UNO Reverse on His Teacher!","My Content Writing Journey/2026/Zack D Films Style Scripts/He Pulled an UNO Reverse on His Teacher!.docx","DOCX"],["He Pulled an UNO Reverse on His Wife!","My Content Writing Journey/2026/Zack D Films Style Scripts/He Pulled an UNO Reverse on His Wife!.docx","DOCX"],["How Archery is Played","My Content Writing Journey/2026/Zack D Films Style Scripts/How Archery is Played.docx","DOCX"],["How Boxing is Played","My Content Writing Journey/2026/Zack D Films Style Scripts/How Boxing is Played.docx","DOCX"],["How Cops Know You're Drunk Driving","My Content Writing Journey/2026/Zack D Films Style Scripts/How Cops Know You're Drunk Driving.docx","DOCX"],["How Detectives Solve A Case","My Content Writing Journey/2026/Zack D Films Style Scripts/How Detectives Solve A Case.docx","DOCX"],["How Did the Sphinx Lose Its Nose","My Content Writing Journey/2026/Zack D Films Style Scripts/How Did the Sphinx Lose Its Nose.docx","DOCX"],["How Is the Statue of Liberty Cleaned","My Content Writing Journey/2026/Zack D Films Style Scripts/How Is the Statue of Liberty Cleaned.docx","DOCX"],["How Moms Find Things You Can't","My Content Writing Journey/2026/Zack D Films Style Scripts/How Moms Find Things You Can't.docx","DOCX"],["How Parents Always Find Your Test Papers","My Content Writing Journey/2026/Zack D Films Style Scripts/How Parents Always Find Your Test Papers.docx","DOCX"],["How To Avoid Cleaning Your Kitchen Sink","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Avoid Cleaning Your Kitchen Sink.docx","DOCX"],["How To Extract Baby Oil","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Extract Baby Oil.docx","DOCX"],["How To Fix a Car Dent for Free","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Fix a Car Dent for Free.docx","DOCX"],["How To Frame Your Karen Neighbor","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Frame Your Karen Neighbor.docx","DOCX"],["How to Get A Free Penalty","My Content Writing Journey/2026/Zack D Films Style Scripts/How to Get A Free Penalty.docx","DOCX"],["How To Get A Washing Machine for Free","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Get A Washing Machine for Free.docx","DOCX"],["How To Get Gym Equipment for Free","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Get Gym Equipment for Free.docx","DOCX"],["How To Get Gym Equipment for Free - Script 1","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Get Gym Equipment for Free - Script 1.docx","DOCX"],["How To Kick A Karen Out Of Line","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Kick A Karen Out Of Line.docx","DOCX"],["How To Kick A Karen Out Of Line - Script 2","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Kick A Karen Out Of Line - Script 2.docx","DOCX"],["How To Lower Earth's Sea Level","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Lower Earth's Sea Level.docx","DOCX"],["How To Outsmart A Karen","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Outsmart A Karen.docx","DOCX"],["How to Recover After Walking Into a Glass Door","My Content Writing Journey/2026/Zack D Films Style Scripts/How to Recover After Walking Into a Glass Door.docx","DOCX"],["How To Silence A Karen","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Silence A Karen.docx","DOCX"],["How To Survive In Quicksand","My Content Writing Journey/2026/Zack D Films Style Scripts/How To Survive In Quicksand.docx","DOCX"],["How to Survive the Worst Fart of Your Life","My Content Writing Journey/2026/Zack D Films Style Scripts/How to Survive the Worst Fart of Your Life.docx","DOCX"],["Microwaving Your Own Eggs","My Content Writing Journey/2026/Zack D Films Style Scripts/Microwaving Your Own Eggs.docx","DOCX"],["Mona Lisa Vanished","My Content Writing Journey/2026/Zack D Films Style Scripts/Mona Lisa Vanished.docx","DOCX"],["New AI Toothbrush","My Content Writing Journey/2026/Zack D Films Style Scripts/New AI Toothbrush.docx","DOCX"],["New Home Security System","My Content Writing Journey/2026/Zack D Films Style Scripts/New Home Security System.docx","DOCX"],["Only One Of These Saves You From A Sinking Ship","My Content Writing Journey/2026/Zack D Films Style Scripts/Only One Of These Saves You From A Sinking Ship.docx","DOCX"],["Only One Of These Saves You In a Fire","My Content Writing Journey/2026/Zack D Films Style Scripts/Only One Of These Saves You In a Fire.docx","DOCX"],["Stepping On a Landmine","My Content Writing Journey/2026/Zack D Films Style Scripts/Stepping On a Landmine.docx","DOCX"],["Surviving A Nuclear Blast","My Content Writing Journey/2026/Zack D Films Style Scripts/Surviving A Nuclear Blast.docx","DOCX"],["The Bird Caused A Plane Crash","My Content Writing Journey/2026/Zack D Films Style Scripts/The Bird Caused A Plane Crash.docx","DOCX"],["The Creepy Doll Who Talked","My Content Writing Journey/2026/Zack D Films Style Scripts/The Creepy Doll Who Talked.docx","DOCX"],["The Most Awkward Wave Ever","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Awkward Wave Ever.docx","DOCX"],["The Most Embarrassing Classroom Moments","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Embarrassing Classroom Moments.docx","DOCX"],["The Most Embarrassing Handshake Moment","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Embarrassing Handshake Moment.docx","DOCX"],["The Most Embarrassing Library Moment","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Embarrassing Library Moment.docx","DOCX"],["The Most Embarrassing Restaurant Moment","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Embarrassing Restaurant Moment.docx","DOCX"],["The Most Embarrassing School Moments","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Embarrassing School Moments.docx","DOCX"],["The Most Embarrassing Teacher Interaction","My Content Writing Journey/2026/Zack D Films Style Scripts/The Most Embarrassing Teacher Interaction.docx","DOCX"],["Upgraded Car Seat Belt System","My Content Writing Journey/2026/Zack D Films Style Scripts/Upgraded Car Seat Belt System.docx","DOCX"],["What Happens if You Look at Medusa","My Content Writing Journey/2026/Zack D Films Style Scripts/What Happens if You Look at Medusa.docx","DOCX"],["What Happens if You Shoot a Beehive","My Content Writing Journey/2026/Zack D Films Style Scripts/What Happens if You Shoot a Beehive.docx","DOCX"],["What Happens if You Step on an Ant","My Content Writing Journey/2026/Zack D Films Style Scripts/What Happens if You Step on an Ant.docx","DOCX"],["What To Do If Sharks Surround You","My Content Writing Journey/2026/Zack D Films Style Scripts/What To Do If Sharks Surround You.docx","DOCX"],["What To Do If You Encounter A Bear","My Content Writing Journey/2026/Zack D Films Style Scripts/What To Do If You Encounter A Bear.docx","DOCX"],["What To Do If You Have To Fart In Class","My Content Writing Journey/2026/Zack D Films Style Scripts/What To Do If You Have To Fart In Class.docx","DOCX"],["What To Do If You're Hiding From A Serial Killer","My Content Writing Journey/2026/Zack D Films Style Scripts/What To Do If You're Hiding From A Serial Killer.docx","DOCX"],["What To Do If Your Friend Is The Toxic One","My Content Writing Journey/2026/Zack D Films Style Scripts/What To Do If Your Friend Is The Toxic One.docx","DOCX"],["What To Do If Your Parachute Doesn't Open","My Content Writing Journey/2026/Zack D Films Style Scripts/What To Do If Your Parachute Doesn't Open.docx","DOCX"],["Where Do They Take Godzilla","My Content Writing Journey/2026/Zack D Films Style Scripts/Where Do They Take Godzilla.docx","DOCX"],["Which Room Would You Survive for 24 Hours In (Part 1)","My Content Writing Journey/2026/Zack D Films Style Scripts/Which Room Would You Survive for 24 Hours In (Part 1).docx","DOCX"],["Which Room Would You Survive for 24 Hours In (Part 2)","My Content Writing Journey/2026/Zack D Films Style Scripts/Which Room Would You Survive for 24 Hours In (Part 2).docx","DOCX"],["Which Room Would You Survive for 24 Hours In (Part 3)","My Content Writing Journey/2026/Zack D Films Style Scripts/Which Room Would You Survive for 24 Hours In (Part 3).docx","DOCX"],["Which Room Would You Survive for 24 Hours In (Part 4)","My Content Writing Journey/2026/Zack D Films Style Scripts/Which Room Would You Survive for 24 Hours In (Part 4).docx","DOCX"],["Woman Trapped In A Time Loop","My Content Writing Journey/2026/Zack D Films Style Scripts/Woman Trapped In A Time Loop.docx","DOCX"]]}};
+
+    const journeyWrap = document.getElementById('journey-wrap');
+    const journeyNav = document.getElementById('journey-nav');
+    const modalBody = document.getElementById('modal-body');
+    const modalTitle = document.getElementById('modal-title');
+    const backBtn = document.getElementById('modal-back');
+    const openBtn = document.getElementById('open-scripts-modal');
+
+    let currentYear = null;
+    let currentCategory = null;
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function countLabel(n) {
+      return n === 1 ? '1 script' : n + ' scripts';
+    }
+
+    function renderYears(activeYear) {
+      currentYear = null;
+      currentCategory = null;
+      journeyNav.style.display = 'none';
+      const years = Object.keys(scriptsArchive).sort();
+      modalBody.innerHTML = '<div class="year-grid" id="year-grid">' + years.map(function (year) {
+        const cats = scriptsArchive[year];
+        const names = Object.keys(cats).sort();
+        const total = names.reduce(function (sum, k) { return sum + cats[k].length; }, 0);
+        const isOpen = activeYear === year ? ' open' : '';
+        const folderHtml = names.map(function (cat) {
+          return '<button class="folder-btn" type="button" data-year="' + escHtml(year) + '" data-cat="' + escHtml(cat) + '">' +
+            '<span class="folder-name">' + ICO_FOLDER + ' ' + escHtml(cat) + '</span>' +
+            '<span class="folder-count">' + countLabel(cats[cat].length) + ' ' + ICO_CHEV + '</span>' +
+            '</button>';
+        }).join('');
+        return '<div class="year-wrap' + isOpen + '" data-year="' + escHtml(year) + '">' +
+          '<button class="year-btn" type="button" data-year="' + escHtml(year) + '">' +
+            '<span>' + escHtml(year) + '</span>' +
+            '<span class="year-meta">' +
+              '<span class="year-count">' + countLabel(total) + '</span>' +
+              '<span class="year-chev" aria-hidden="true">' + ICO_CHEV + '</span>' +
+            '</span>' +
+          '</button>' +
+          '<div class="year-panel"><div class="year-panel-inner">' +
+            '<div class="year-folders">' + folderHtml + '</div>' +
+            '<div class="year-inline-scripts"><div class="year-inline-scripts-inner"></div></div>' +
+          '</div></div>' +
+        '</div>';
+      }).join('') + '</div>';
+
+      const grid = document.getElementById('year-grid');
+
+      function exitScriptsView() {
+        grid.classList.remove('focus-mode');
+        grid.querySelectorAll('.year-wrap').forEach(function (el) {
+          el.classList.remove('hidden-year', 'showing-scripts');
+          const inner = el.querySelector('.year-inline-scripts-inner');
+          if (inner) inner.innerHTML = '';
+        });
+        currentCategory = null;
+      }
+
+      modalBody.querySelectorAll('.year-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const wrap = btn.closest('.year-wrap');
+          if (wrap.classList.contains('showing-scripts')) {
+            exitScriptsView();
+            wrap.classList.add('open');
+            return;
+          }
+          const wasOpen = wrap.classList.contains('open');
+          modalBody.querySelectorAll('.year-wrap.open').forEach(function (el) {
+            el.classList.remove('open');
+          });
+          if (!wasOpen) wrap.classList.add('open');
+        });
+      });
+
+      modalBody.querySelectorAll('.folder-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const year = btn.getAttribute('data-year');
+          const cat = btn.getAttribute('data-cat');
+          const wrap = btn.closest('.year-wrap');
+          currentYear = year;
+          currentCategory = cat;
+
+          // Smoothly hide all other years
+          grid.classList.add('focus-mode');
+          grid.querySelectorAll('.year-wrap').forEach(function (el) {
+            if (el !== wrap) {
+              el.classList.remove('open', 'showing-scripts');
+              el.classList.add('hidden-year');
+            }
+          });
+          wrap.classList.add('open', 'showing-scripts');
+
+          const items = (scriptsArchive[year] && scriptsArchive[year][cat]) || [];
+          const listHtml = function (list) {
+            if (!list.length) {
+              return '<div class="script-empty">No matching scripts found.</div>';
+            }
+            return list.map(function (s) {
+              const title = s[0], file = s[1];
+              return '<a class="script-item" href="' + escHtml(encodeURI(file)) + '" download>' +
+                '<div>' +
+                  '<div class="script-title">' + escHtml(title) + '</div>' +
+                  '<div class="script-meta">' + escHtml(cat) + '</div>' +
+                '</div>' +
+                '<span class="script-read">' + ICO_DOWN + ' Download</span>' +
+                '</a>';
+            }).join('');
+          };
+
+          const inner = wrap.querySelector('.year-inline-scripts-inner');
+          inner.innerHTML =
+            '<div class="year-scripts-pad">' +
+              '<div class="year-scripts-bar">' +
+                '<span class="year-scripts-title">' + ICO_FOLDER + ' ' + escHtml(cat) + '</span>' +
+                '<button class="modal-back" type="button">' + ICO_BACK + ' ' + escHtml(year) + ' folders</button>' +
+              '</div>' +
+              (items.length > 8 ? '<input class="script-search" type="search" placeholder="Search ' + items.length + ' scripts...">' : '') +
+              '<div class="script-list">' + listHtml(items) + '</div>' +
+            '</div>';
+
+          inner.querySelector('.modal-back').addEventListener('click', exitScriptsView);
+          const searchEl = inner.querySelector('.script-search');
+          const listEl = inner.querySelector('.script-list');
+          if (searchEl && listEl) {
+            searchEl.addEventListener('input', function () {
+              const q = searchEl.value.trim().toLowerCase();
+              const filtered = !q ? items : items.filter(function (s) {
+                return s[0].toLowerCase().indexOf(q) !== -1;
+              });
+              listEl.innerHTML = listHtml(filtered);
+            });
+          }
+        });
+      });
+    }
+
+    const ICO_BACK = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+    const ICO_CHEV = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+    const ICO_FOLDER = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>';
+    const ICO_DOWN = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/></svg>';
+
+    function renderCategories(year) {
+      currentYear = year;
+      currentCategory = null;
+      journeyNav.style.display = 'flex';
+      modalTitle.textContent = year + ' Folders';
+      backBtn.innerHTML = ICO_BACK + ' Years';
+      const cats = scriptsArchive[year] || {};
+      const names = Object.keys(cats).sort();
+      if (!names.length) {
+        modalBody.innerHTML = '<div class="script-empty">No folders found for ' + escHtml(year) + '.</div>';
+        return;
+      }
+      modalBody.innerHTML = '<div class="folder-grid">' + names.map(function (cat) {
+        return '<button class="folder-btn" type="button" data-cat="' + escHtml(cat) + '">' +
+          '<span class="folder-name">' + ICO_FOLDER + ' ' + escHtml(cat) + '</span>' +
+          '<span class="folder-count">' + countLabel(cats[cat].length) + ' ' + ICO_CHEV + '</span>' +
+          '</button>';
+      }).join('') + '</div>';
+
+      modalBody.querySelectorAll('.folder-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderScripts(year, btn.getAttribute('data-cat'));
+        });
+      });
+    }
+
+    function renderScripts(year, cat) {
+      currentYear = year;
+      currentCategory = cat;
+      journeyNav.style.display = 'flex';
+      modalTitle.textContent = cat + ' (' + year + ')';
+      backBtn.innerHTML = ICO_BACK + ' ' + escHtml(year);
+      const items = (scriptsArchive[year] && scriptsArchive[year][cat]) || [];
+      if (!items.length) {
+        modalBody.innerHTML = '<div class="script-empty">No scripts listed here yet.</div>';
+        return;
+      }
+
+      const listHtml = function (list) {
+        if (!list.length) {
+          return '<div class="script-empty">No matching scripts found.</div>';
+        }
+        return list.map(function (s) {
+          const title = s[0], file = s[1], ext = s[2];
+          return '<a class="script-item" href="' + escHtml(encodeURI(file)) + '" download>' +
+            '<div>' +
+              '<div class="script-title">' + escHtml(title) + '</div>' +
+              '<div class="script-meta">' + escHtml(cat) + '</div>' +
+            '</div>' +
+            '<span class="script-read">' + ICO_DOWN + ' Download</span>' +
+            '</a>';
+        }).join('');
+      };
+
+      modalBody.innerHTML =
+        (items.length > 8 ? '<input class="script-search" id="script-search" type="search" placeholder="Search ' + items.length + ' scripts...">' : '') +
+        '<div class="script-list" id="script-list">' + listHtml(items) + '</div>';
+
+      const searchEl = document.getElementById('script-search');
+      const listEl = document.getElementById('script-list');
+      if (searchEl && listEl) {
+        searchEl.addEventListener('input', function () {
+          const q = searchEl.value.trim().toLowerCase();
+          const filtered = !q ? items : items.filter(function (s) {
+            return s[0].toLowerCase().indexOf(q) !== -1;
+          });
+          listEl.innerHTML = listHtml(filtered);
+        });
+      }
+    }
+
+    function toggleJourney() {
+      const isOpen = journeyWrap.classList.toggle('open');
+      openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen && !modalBody.innerHTML) {
+        renderYears();
+      }
+    }
+
+    function handleBack() {
+      if (currentCategory) {
+        renderYears(currentYear);
+      } else {
+        renderYears();
+      }
+    }
+
+    openBtn.addEventListener('click', toggleJourney);
+    backBtn.addEventListener('click', handleBack);
   })();
 </script>
 </body>
