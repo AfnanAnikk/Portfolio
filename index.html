@@ -225,6 +225,13 @@
     color:#fff; background:linear-gradient(135deg, #4361EE, #7C3AED);
     padding:4px 10px; border-radius:8px; white-space:nowrap;
   }
+  .journey-words{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    color:var(--mint); background:var(--mint-soft);
+    border:1px solid rgba(57,216,170,0.25);
+    padding:3px 10px; border-radius:8px; white-space:nowrap;
+  }
+  [data-theme="day"] .journey-words{border-color:rgba(14,138,104,0.28);}
   .journey-arrow{
     width:30px; height:30px; border-radius:9px;
     border:1px solid var(--line); background:var(--surface-2); color:var(--accent);
@@ -685,6 +692,7 @@
           <div class="journey-card-left">
             <h3>My Content Writing Journey</h3>
             <span class="journey-years">2022–2026</span>
+            <span class="journey-words">479 scripts &middot; 1.2M+ words</span>
           </div>
           <span class="journey-arrow" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
         </button>
@@ -810,6 +818,14 @@
       return n === 1 ? '1 script' : n + ' scripts';
     }
 
+    const YEAR_WORDS = {
+      '2022': '49.3k words',
+      '2023': '333.6k words',
+      '2024': '322.2k words',
+      '2025': '433.4k words',
+      '2026': '78.6k words'
+    };
+
     function renderYears(activeYear) {
       currentYear = null;
       currentCategory = null;
@@ -819,6 +835,7 @@
         const cats = scriptsArchive[year];
         const names = Object.keys(cats).sort();
         const total = names.reduce(function (sum, k) { return sum + cats[k].length; }, 0);
+        const wordsText = YEAR_WORDS[year] ? ' &middot; ' + YEAR_WORDS[year] : '';
         const isOpen = activeYear === year ? ' open' : '';
         const folderHtml = names.map(function (cat) {
           return '<button class="folder-btn" type="button" data-year="' + escHtml(year) + '" data-cat="' + escHtml(cat) + '">' +
@@ -830,7 +847,7 @@
           '<button class="year-btn" type="button" data-year="' + escHtml(year) + '">' +
             '<span>' + escHtml(year) + '</span>' +
             '<span class="year-meta">' +
-              '<span class="year-count">' + countLabel(total) + '</span>' +
+              '<span class="year-count">' + countLabel(total) + wordsText + '</span>' +
               '<span class="year-chev" aria-hidden="true">' + ICO_CHEV + '</span>' +
             '</span>' +
           '</button>' +
