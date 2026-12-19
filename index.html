@@ -377,8 +377,9 @@
     background:var(--surface-2); text-decoration:none; color:var(--ink);
     transition:border-color .15s, transform .15s;
   }
+  .script-item > div{min-width:0; flex:1;}
   .script-item:hover{border-color:var(--accent); transform:translateX(2px);}
-  .script-title{font-size:14px; font-weight:500;}
+  .script-title{font-size:14px; font-weight:500; overflow-wrap:anywhere;}
   .script-meta{
     font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
     margin-top:2px;
@@ -403,8 +404,9 @@
   }
   .folder-btn:hover{border-color:var(--accent); transform:translateX(2px);}
   .folder-name{
-    display:inline-flex; align-items:center; gap:9px;
+    display:inline-flex; align-items:center; gap:9px; min-width:0;
     font-size:14.5px; font-weight:600; font-family:'Space Grotesk',sans-serif;
+    overflow-wrap:anywhere;
   }
   .folder-name .ui-ico{color:var(--accent);}
   .folder-count{
@@ -459,7 +461,18 @@
     .proj{padding:16px; gap:14px; align-items:flex-start;}
     .proj-image.portrait{width:88px;}
     .proj-image.landscape{width:130px;}
-    .year-grid{grid-template-columns:1fr;}
+    .journey-card{padding:15px 16px;}
+    .journey-content{padding:14px 14px 16px;}
+    .year-btn{padding:13px 14px; font-size:16px;}
+    .year-scripts-pad{padding:10px;}
+    .script-list{max-height:360px;}
+  }
+  @media(max-width:520px){
+    .folder-btn{padding:11px 12px; gap:8px; flex-wrap:wrap;}
+    .folder-name{font-size:13.5px;}
+    .script-item{flex-direction:column; align-items:flex-start; gap:9px; padding:11px 12px;}
+    .script-read{align-self:flex-start;}
+    .year-scripts-bar{align-items:flex-start;}
   }
 </style>
 </head>
