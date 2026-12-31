@@ -1007,13 +1007,35 @@
       }
     }
 
+    const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function getSystemTheme() {
+      return systemDark && systemDark.matches ? 'night' : 'day';
+    }
+
     const saved = localStorage.getItem('portfolio-theme');
-    applyTheme(saved || 'day');
+    applyTheme(saved || getSystemTheme());
+
+    if (systemDark) {
+      const onSystemChange = function (e) {
+        if (!localStorage.getItem('portfolio-theme')) {
+          applyTheme(e.matches ? 'night' : 'day');
+        }
+      };
+      if (systemDark.addEventListener) {
+        systemDark.addEventListener('change', onSystemChange);
+      } else if (systemDark.addListener) {
+        systemDark.addListener(onSystemChange);
+      }
+    }
 
     toggle.addEventListener('click', function () {
       const next = root.getAttribute('data-theme') === 'day' ? 'night' : 'day';
       applyTheme(next);
-      localStorage.setItem('portfolio-theme', next);
+      if (next === getSystemTheme()) {
+        localStorage.removeItem('portfolio-theme');
+      } else {
+        localStorage.setItem('portfolio-theme', next);
+      }
     });
 
     // Script Archive Modal (Year -> Category Folder -> Downloadable Scripts)
@@ -1025,20 +1047,6 @@
     const modalTitle = document.getElementById('modal-title');
     const backBtn = document.getElementById('modal-back');
     const openBtn = document.getElementById('open-scripts-modal');
-    const mainContent = document.getElementById('main-content');
-    const contentScroll = document.getElementById('content-scroll');
-    const progressBar = document.getElementById('scroll-progress-bar');
-    if (contentScroll && mainContent) {
-      contentScroll.addEventListener('scroll', function () {
-        const top = contentScroll.scrollTop;
-        mainContent.classList.toggle('scrolled', top > 4);
-        if (progressBar) {
-          const max = contentScroll.scrollHeight - contentScroll.clientHeight;
-          const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
-          progressBar.style.width = pct.toFixed(1) + '%';
-        }
-      }, { passive: true });
-    }
     const omniCard = document.getElementById('omni-card');
     if (omniCard) {
       omniCard.addEventListener('click', function (e) {
