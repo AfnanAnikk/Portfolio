@@ -342,8 +342,12 @@
     transition:background-color .15s;
   }
   .year-btn > span:first-child{
+    display:inline-flex; align-items:center; gap:9px;
     background:var(--yg-grad, linear-gradient(135deg, var(--accent), var(--mint)));
     -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .year-btn > span:first-child .ui-ico{
+    color:var(--yg-border, var(--accent)); flex-shrink:0;
   }
   .year-btn:hover{background:rgba(255,255,255,0.04);}
   [data-theme="day"] .year-btn:hover{background:rgba(255,255,255,0.35);}
@@ -452,7 +456,10 @@
 
   /* Global search + Featured Hits inside Journey */
   .global-search-wrap{position:relative; margin-bottom:16px;}
-  .global-search-wrap .script-search{margin-bottom:0; padding-left:36px;}
+  .global-search-wrap .script-search{margin-bottom:0; padding-left:36px; font-size:12.5px;}
+  .global-search-wrap .script-search::placeholder{
+    color:var(--muted); opacity:0.65; font-size:12px;
+  }
   .global-search-ico{
     position:absolute; left:12px; top:50%; transform:translateY(-50%);
     color:var(--muted); pointer-events:none;
@@ -464,34 +471,81 @@
     margin-bottom:4px;
   }
   .featured-section{
-    margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--line);
+    margin-bottom:14px;
+    background:linear-gradient(135deg, rgba(244,63,94,0.06), rgba(168,85,247,0.04)), var(--surface-2);
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    transition:border-color .2s ease, box-shadow .2s ease;
   }
-  .featured-heading{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    margin-bottom:12px; flex-wrap:wrap;
+  .featured-section:hover, .featured-section.open{border-color:#F43F5E;}
+  .featured-section.open{box-shadow:0 6px 20px rgba(0,0,0,0.08);}
+  .featured-toggle{
+    width:100%; background:transparent; border:none; padding:14px 16px; cursor:pointer;
+    text-align:left; color:var(--ink); display:flex; align-items:center; justify-content:space-between; gap:10px;
+    transition:background-color .15s;
   }
-  .featured-heading h4{
-    font-family:'Space Grotesk',sans-serif; font-size:14.5px; font-weight:700; margin:0;
+  .featured-toggle:hover{background:rgba(255,255,255,0.04);}
+  [data-theme="day"] .featured-toggle:hover{background:rgba(255,255,255,0.35);}
+  .featured-toggle-left{display:inline-flex; align-items:center; gap:9px; min-width:0; flex-wrap:wrap;}
+  .featured-toggle-left .ui-ico{color:#F43F5E;}
+  .featured-heading-title{
+    font-family:'Space Grotesk',sans-serif; font-size:15.5px; font-weight:700; margin:0;
+    background:linear-gradient(135deg, #F43F5E, #A855F7);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   .featured-pill{
-    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-ink);
-    background:var(--accent-soft); padding:3px 9px; border-radius:99px;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--accent-ink);
+    background:var(--accent-soft); padding:2px 8px; border-radius:99px;
+  }
+  .featured-chev{
+    width:24px; height:24px; border-radius:7px; flex-shrink:0;
+    border:1px solid var(--line); background:var(--surface); color:#F43F5E;
+    display:inline-flex; align-items:center; justify-content:center;
+    transition:border-color .18s, background-color .18s, color .18s, transform .22s ease;
+  }
+  .featured-section.open .featured-chev{
+    border-color:transparent; background:linear-gradient(135deg, #F43F5E, #A855F7); color:#fff; transform:rotate(90deg);
+  }
+  .featured-panel{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .26s ease;
+  }
+  .featured-section.open .featured-panel{grid-template-rows:1fr;}
+  .featured-panel-inner{overflow:hidden;}
+  .featured-body{
+    padding:12px; border-top:1px solid var(--line);
   }
   .channel-block{
-    background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
-    padding:12px; margin-bottom:12px;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; margin-bottom:14px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.06);
+  }
+  [data-theme="night"] .channel-block, html:not([data-theme="day"]) .channel-block{
+    box-shadow:0 8px 24px rgba(0,0,0,0.28);
   }
   .channel-block:last-child{margin-bottom:0;}
   .channel-head{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    margin-bottom:10px; flex-wrap:wrap;
+    display:flex; flex-direction:column; gap:0;
+    background:#fff; position:relative;
   }
   .channel-banner{
-    height:44px; width:auto; max-width:100%; border-radius:8px;
-    border:1px solid var(--line); background:#fff; object-fit:contain; display:block;
+    width:100%; height:auto; max-height:145px;
+    object-fit:contain; object-position:left center;
+    padding:14px 16px 12px; display:block; background:#fff;
   }
   .channel-tag{
-    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
+    position:absolute; top:12px; right:12px;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500;
+    color:#2B44B8; background:rgba(67,97,238,0.10);
+    border:1px solid rgba(67,97,238,0.18);
+    padding:3px 9px; border-radius:99px;
+  }
+  .channel-videos-tray{
+    background:var(--surface-2);
+    border-top:1px solid var(--line);
+    padding:12px;
+    margin-top:0;
+    border-radius:0 0 13px 13px;
+    position:relative; z-index:2;
   }
   .hits-grid{display:grid; gap:10px;}
   .hits-grid.cols-3{grid-template-columns:repeat(3, minmax(0, 1fr));}
@@ -499,29 +553,33 @@
   .hit-card{
     background:var(--surface); border:1px solid var(--line); border-radius:10px;
     overflow:hidden; display:flex; flex-direction:column;
-    transition:border-color .18s, transform .18s;
+    text-decoration:none; color:inherit; cursor:pointer;
+    transition:border-color .18s, transform .18s, box-shadow .18s;
   }
-  .hit-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .hit-card:hover{
+    border-color:var(--accent); transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  }
+  .hit-thumb-wrap{
+    width:100%; aspect-ratio:100 / 77;
+    background:#fff; border-bottom:1px solid var(--line);
+    display:flex; align-items:flex-start; justify-content:center;
+    overflow:hidden;
+  }
   .hit-thumb{
-    width:100%; aspect-ratio:4 / 3; object-fit:cover; object-position:top center;
-    display:block; background:#fff; border-bottom:1px solid var(--line);
+    width:100%; height:100%; object-fit:contain; object-position:top center;
+    display:block;
   }
-  .hit-actions{
-    display:flex; align-items:center; gap:6px; padding:8px; flex-wrap:wrap;
-    margin-top:auto;
-  }
-  .hit-link{
-    display:inline-flex; align-items:center; gap:4px;
-    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500;
-    color:var(--ink); text-decoration:none; background:var(--surface-2);
-    border:1px solid var(--line); border-radius:6px; padding:4px 8px;
-    transition:border-color .15s, color .15s, background-color .15s;
-  }
-  .hit-link:hover{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft);}
-  .hit-link .ui-ico{width:11px; height:11px; color:var(--accent);}
   .hit-caption{
-    font-size:11.5px; color:var(--muted); padding:7px 9px 8px;
-    font-family:'JetBrains Mono',monospace;
+    padding:10px 11px 11px;
+    font-family:'JetBrains Mono',monospace; line-height:1.35;
+    display:flex; flex-direction:column; gap:3px;
+  }
+  .hit-title{
+    font-size:11.5px; font-weight:400; color:var(--muted);
+  }
+  .hit-views{
+    font-size:10.5px; color:var(--muted); opacity:0.8;
   }
 
   footer{text-align:center; padding:30px 0 0; color:var(--muted); font-size:12px; font-family:'JetBrains Mono',monospace;}
@@ -551,6 +609,8 @@
   }
   @media(max-width:520px){
     .hits-grid.cols-3, .hits-grid.cols-2{grid-template-columns:1fr;}
+    .channel-tag{position:static; align-self:flex-start; margin:0 14px 10px;}
+    .channel-banner{padding:12px 12px 8px; max-height:110px;}
     .folder-btn{padding:11px 12px; gap:8px; flex-wrap:wrap;}
     .folder-name{font-size:13.5px;}
     .script-item{flex-direction:column; align-items:flex-start; gap:9px; padding:11px 12px;}
@@ -782,37 +842,35 @@
               <div class="global-results" id="global-results"></div>
 
               <div class="featured-section" id="featured-section">
-                <div class="featured-heading">
-                  <h4>Featured Hits</h4>
-                  <span class="featured-pill">Verified Channel Proof</span>
-                </div>
+                <button class="featured-toggle" id="featured-toggle" type="button" aria-expanded="false" aria-controls="featured-panel">
+                  <span class="featured-toggle-left">
+                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
+                    <span class="featured-heading-title">Some Of My Featured Hits</span>
+                  </span>
+                  <span class="featured-chev" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+                </button>
+                <div class="featured-panel" id="featured-panel">
+                  <div class="featured-panel-inner">
+                    <div class="featured-body">
 
                 <div class="channel-block">
                   <div class="channel-head">
                     <img class="channel-banner" src="assets/featured/aninote-4.png" alt="AniNote YouTube channel (350k subscribers)">
-                    <span class="channel-tag">3 public hits &middot; ~1M+ views each</span>
                   </div>
-                  <div class="hits-grid cols-3">
-                    <div class="hit-card">
-                      <img class="hit-thumb" src="assets/featured/aninote-1.png" alt="AniNote 1M views video">
-                      <div class="hit-actions">
-                        <a class="hit-link" href="https://youtu.be/AwOMUmuzu44?si=EAki2gem8srrJnqT" target="_blank" rel="noopener">YouTube <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-                        <a class="hit-link" href="https://web.archive.org/web/20261231082427/https://www.youtube.com/watch?si=EAki2gem8srrJnqT&amp;v=AwOMUmuzu44&amp;feature=youtu.be" target="_blank" rel="noopener">Archive</a>
-                      </div>
-                    </div>
-                    <div class="hit-card">
-                      <img class="hit-thumb" src="assets/featured/aninote-2.png" alt="AniNote 998k views video">
-                      <div class="hit-actions">
-                        <a class="hit-link" href="https://youtu.be/2sIQbz56CzA?si=C6f4oP6LaEob9j7l" target="_blank" rel="noopener">YouTube <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-                        <a class="hit-link" href="https://web.archive.org/web/20261231082705/https://www.youtube.com/watch?si=C6f4oP6LaEob9j7l&amp;v=2sIQbz56CzA&amp;feature=youtu.be" target="_blank" rel="noopener">Archive</a>
-                      </div>
-                    </div>
-                    <div class="hit-card">
-                      <img class="hit-thumb" src="assets/featured/aninote-3.png" alt="AniNote 1.1M views video">
-                      <div class="hit-actions">
-                        <a class="hit-link" href="https://youtu.be/QGZ6ayPqDp4?si=5yx4mM1vLy2w-utL" target="_blank" rel="noopener">YouTube <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-                        <a class="hit-link" href="https://web.archive.org/web/20261231083607/https://www.youtube.com/watch?si=5yx4mM1vLy2w-utL&amp;v=QGZ6ayPqDp4&amp;feature=youtu.be" target="_blank" rel="noopener">Archive</a>
-                      </div>
+                  <div class="channel-videos-tray">
+                    <div class="hits-grid cols-3">
+                    <a class="hit-card" href="https://youtu.be/AwOMUmuzu44?si=EAki2gem8srrJnqT" data-yt="https://www.youtube.com/watch?v=AwOMUmuzu44" data-archive="https://web.archive.org/web/20261231082427/https://www.youtube.com/watch?si=EAki2gem8srrJnqT&amp;v=AwOMUmuzu44&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-1.png" alt="Baki Hanma recap - 1M views"></div>
+                      <div class="hit-caption"><span class="hit-title">Baki Hanma</span><span class="hit-views">1M views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/2sIQbz56CzA?si=C6f4oP6LaEob9j7l" data-yt="https://www.youtube.com/watch?v=2sIQbz56CzA" data-archive="https://web.archive.org/web/20261231082705/https://www.youtube.com/watch?si=C6f4oP6LaEob9j7l&amp;v=2sIQbz56CzA&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-2.png" alt="Zettai Karen Children recap - 998k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Zettai Karen Children</span><span class="hit-views">998k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/QGZ6ayPqDp4?si=5yx4mM1vLy2w-utL" data-yt="https://www.youtube.com/watch?v=QGZ6ayPqDp4" data-archive="https://web.archive.org/web/20261231083607/https://www.youtube.com/watch?si=5yx4mM1vLy2w-utL&amp;v=QGZ6ayPqDp4&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-3.png" alt="Infinite Mage recap - 1.1M views"></div>
+                      <div class="hit-caption"><span class="hit-title">Infinite Mage</span><span class="hit-views">1.1M views</span></div>
+                    </a>
                     </div>
                   </div>
                 </div>
@@ -820,16 +878,20 @@
                 <div class="channel-block">
                   <div class="channel-head">
                     <img class="channel-banner" src="assets/featured/movie-1.png" alt="Movie Recaps YouTube channel (2.81M subscribers)">
-                    <span class="channel-tag">2.81M subs &middot; recent recaps</span>
                   </div>
-                  <div class="hits-grid cols-2">
-                    <div class="hit-card">
-                      <img class="hit-thumb" src="assets/featured/movie-2.png" alt="The Quiet Hour recap - 279k views">
-                      <div class="hit-caption">The Quiet Hour &middot; 279k views</div>
+                  <div class="channel-videos-tray">
+                    <div class="hits-grid cols-2">
+                    <a class="hit-card" href="https://youtu.be/CvYvdtLyMgc?si=ywHDk26mo9JBAlca" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-2.png" alt="The Quiet Hour recap - 279k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The Quiet Hour</span><span class="hit-views">279k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/xpZ-jjZS2yA?si=jaWa-nVOaJcPaHY8" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-3.png" alt="Cold Meat recap - 257k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Cold Meat</span><span class="hit-views">257k views</span></div>
+                    </a>
                     </div>
-                    <div class="hit-card">
-                      <img class="hit-thumb" src="assets/featured/movie-3.png" alt="Cold Meat recap - 257k views">
-                      <div class="hit-caption">Cold Meat &middot; 257k views</div>
+                  </div>
+                </div>
                     </div>
                   </div>
                 </div>
@@ -940,6 +1002,32 @@
     const globalSearch = document.getElementById('global-script-search');
     const globalResults = document.getElementById('global-results');
     const featuredSection = document.getElementById('featured-section');
+    const featuredToggle = document.getElementById('featured-toggle');
+
+    if (featuredToggle && featuredSection) {
+      let archiveChecked = false;
+      featuredToggle.addEventListener('click', function () {
+        const isOpen = featuredSection.classList.toggle('open');
+        featuredToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen && !archiveChecked) {
+          archiveChecked = true;
+          featuredSection.querySelectorAll('a.hit-card[data-archive]').forEach(function (card) {
+            const ytUrl = card.getAttribute('data-yt');
+            const archiveUrl = card.getAttribute('data-archive');
+            if (!ytUrl || !archiveUrl) return;
+            fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent(ytUrl) + '&format=json')
+              .then(function (res) {
+                if (!res.ok) {
+                  card.setAttribute('href', archiveUrl);
+                }
+              })
+              .catch(function () {
+                // Keep YouTube link on transient network/CORS failures
+              });
+          });
+        }
+      });
+    }
 
     const allScriptsFlat = [];
     Object.keys(scriptsArchive).sort().forEach(function (y) {
@@ -1030,7 +1118,7 @@
         }).join('');
         return '<div class="year-wrap' + isOpen + '" data-year="' + escHtml(year) + '">' +
           '<button class="year-btn" type="button" data-year="' + escHtml(year) + '">' +
-            '<span>' + escHtml(year) + '</span>' +
+            '<span>' + ICO_FOLDER + ' ' + escHtml(year) + '</span>' +
             '<span class="year-meta">' +
               '<span class="year-count">' + countLabel(total) + wordsText + '</span>' +
               '<span class="year-chev" aria-hidden="true">' + ICO_CHEV + '</span>' +
