@@ -37,20 +37,14 @@
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.6;
     transition:background-color .2s ease, color .2s ease;
   }
   body::before{
-    content:"";
-    position:fixed;
-    top:0; left:0; right:0;
-    height:24px;
-    background:var(--bg);
-    pointer-events:none;
-    z-index:20;
-    transition:background-color .2s ease;
+    display:none;
   }
   h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0; letter-spacing:-0.01em;}
   .mono{font-family:'JetBrains Mono',monospace;}
@@ -62,10 +56,17 @@
   }
 
   .sidebar{
-    position:sticky; top:24px; z-index:21;
+    position:sticky; top:40px;
     background:var(--surface); border:1px solid var(--line); border-radius:20px;
     padding:22px; text-align:center;
     transition:background-color .2s ease, border-color .2s ease;
+    animation:cardRise .5s cubic-bezier(.22,1,.36,1) both;
+  }
+  .sidebar-interests{
+    justify-content:center; margin-top:14px; gap:5px; flex-wrap:nowrap;
+  }
+  .sidebar-interests .tag-pill{
+    font-size:10px; padding:3.5px 8px; white-space:nowrap;
   }
   [data-theme="day"] .sidebar,
   [data-theme="day"] .card,
@@ -98,7 +99,14 @@
   [data-theme="day"] .cv-btn{color:#FCFBF8;}
   .cv-btn:hover{transform:translateY(-2px); opacity:0.92;}
 
-  .content{display:flex; flex-direction:column; gap:20px;}
+  .content{
+    display:flex; flex-direction:column; gap:20px;
+    animation:cardRise .5s cubic-bezier(.22,1,.36,1) .06s both;
+  }
+  @keyframes cardRise{
+    from{opacity:0; transform:translateY(12px);}
+    to{opacity:1; transform:translateY(0);}
+  }
   .card{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     padding:26px 28px;
@@ -129,10 +137,43 @@
   .proj{
     background:var(--surface-2); border:1px solid var(--line); border-radius:14px;
     padding:20px; display:flex; align-items:flex-start; justify-content:space-between; gap:22px;
+    text-decoration:none; color:inherit;
     transition:transform .15s, border-color .15s, background-color .2s ease;
   }
+  a.proj{cursor:pointer;}
   .proj:hover{transform:translateY(-2px); border-color:#2C3444;}
+  a.proj:hover{border-color:var(--accent);}
   [data-theme="day"] .proj:hover{border-color:#C5BFA8;}
+  [data-theme="day"] a.proj:hover{border-color:var(--accent);}
+
+  /* Omni repo picker overlay */
+  .proj-omni{position:relative; overflow:hidden; cursor:pointer;}
+  .proj-omni:hover{border-color:var(--accent);}
+  [data-theme="day"] .proj-omni:hover{border-color:var(--accent);}
+  .omni-overlay{
+    position:absolute; inset:0; z-index:5;
+    background:rgba(11,14,20,0.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center; gap:12px; padding:16px;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+    border-radius:14px;
+  }
+  [data-theme="day"] .omni-overlay{background:rgba(246,245,240,0.82);}
+  .proj-omni.open .omni-overlay{opacity:1; pointer-events:auto;}
+  .omni-repo-btn{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 18px; border-radius:10px;
+    background:var(--surface); border:1px solid var(--line);
+    color:var(--ink); text-decoration:none;
+    font-family:'Space Grotesk',sans-serif; font-size:13.5px; font-weight:600;
+    box-shadow:0 6px 20px rgba(0,0,0,0.18);
+    transition:border-color .16s, color .16s, background-color .16s, transform .16s;
+  }
+  .omni-repo-btn .ui-ico{color:var(--accent); transition:transform .16s;}
+  .omni-repo-btn:hover{
+    border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft);
+    transform:translateY(-2px);
+  }
+  .omni-repo-btn:hover .ui-ico{transform:translate(1.5px,-1.5px);}
   .proj-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:10px;}
   .proj-top{display:flex; align-items:center; gap:11px;}
   .proj-icon{
@@ -168,6 +209,11 @@
     object-fit:cover;
     display:block;
     flex-shrink:0;
+    transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease;
+  }
+  .proj:hover .proj-image{
+    transform:scale(1.03);
+    box-shadow:0 12px 28px rgba(0,0,0,0.28);
   }
   [data-theme="day"] .proj-image{
     box-shadow:0 8px 20px rgba(22,25,34,0.10);
@@ -568,8 +614,9 @@
   }
   .hit-thumb{
     width:100%; height:100%; object-fit:contain; object-position:top center;
-    display:block;
+    display:block; transition:transform .28s cubic-bezier(.22,1,.36,1);
   }
+  .hit-card:hover .hit-thumb{transform:scale(1.025);}
   .hit-caption{
     padding:10px 11px 11px;
     font-family:'JetBrains Mono',monospace; line-height:1.35;
@@ -586,14 +633,11 @@
 
   @media(max-width:760px){
     .hits-grid.cols-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
-    body::before{
-      height:12px;
-    }
     .page{grid-template-columns:1fr; padding-top:24px;}
     .sidebar{position:static; text-align:left; display:flex; align-items:center; gap:18px;}
     .avatar{width:88px; height:88px; aspect-ratio:auto; border-radius:14px;}
     .sidebar h1{margin-top:0;}
-    .meta,.socials{justify-content:flex-start;}
+    .meta,.socials,.sidebar-interests{justify-content:flex-start;}
     .meta div{justify-content:flex-start;}
     .cv-btn{display:none;}
     .sidebar-inner{flex:1;}
@@ -617,6 +661,9 @@
     .script-read{align-self:flex-start;}
     .year-scripts-bar{align-items:flex-start;}
   }
+  @media(prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+  }
 </style>
 </head>
 <body>
@@ -631,6 +678,11 @@
         <div class="meta">
           <div>United International University</div>
           <div>Dhaka, Bangladesh</div>
+        </div>
+        <div class="interests sidebar-interests">
+          <span class="tag-pill">Research</span>
+          <span class="tag-pill">AI &amp; ML</span>
+          <span class="tag-pill">App Dev</span>
         </div>
         <div class="socials">
           <a class="social" href="mailto:afnananikjubo@gmail.com" aria-label="Email" title="Email">
@@ -667,23 +719,11 @@
     <main class="content">
 
       <div class="card">
-        <h2>About Me</h2>
-        <div class="rule"></div>
-        <p>I'm pursuing a B.Sc. in Computer Science & Engineering at United International University. I enjoy building software that solves real-world problems, with interests in research, mobile app dev, machine learning, and game development.</p>
-
-        <div class="interests">
-          <span class="tag-pill">Research & Publications</span>
-          <span class="tag-pill">AI & Machine Learning</span>
-          <span class="tag-pill">Mobile App Development</span>
-        </div>
-      </div>
-
-      <div class="card">
         <h2>Notable Projects</h2>
         <div class="rule"></div>
         <div class="grid">
 
-          <div class="proj">
+          <a class="proj" href="https://github.com/AfnanAnikk/Pet-Town" target="_blank" rel="noopener">
             <div class="proj-body">
               <div class="proj-top">
                 <img class="proj-icon" src="assets/pettown_logo.png" alt="PetTown">
@@ -691,14 +731,11 @@
               </div>
               <p>An all-in-one mobile platform made with Flutter for pet owners to connect with other pet lovers, share moments, discover pet services like vets, salons, adoption, and marketplaces, and build a community, complete with a dedicated controller admin panel.</p>
               <div class="proj-tags"><span class="proj-tag">Dart</span><span class="proj-tag">Flutter</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Mobile App Dev</span><span class="proj-tag">API Integration</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Pet-Town" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <img class="proj-image portrait" src="assets/PetTown.png" alt="PetTown">
-          </div>
+          </a>
 
-          <div class="proj">
+          <a class="proj" href="https://github.com/AfnanAnikk/Guardian-Collar" target="_blank" rel="noopener">
             <div class="proj-body">
               <div class="proj-top">
                 <img class="proj-icon" src="assets/guardian_logo.png" alt="Guardian Collar" style="transform: scale(1.5);">
@@ -706,14 +743,11 @@
               </div>
               <p>A companion mobile app built with Flutter for the smart pet collar I made for Microprocessors &amp; Microcontrollers Lab.</p>
               <div class="proj-tags"><span class="proj-tag">Dart</span><span class="proj-tag">Flutter</span><span class="proj-tag">JavaScript</span><span class="proj-tag">IoT</span><span class="proj-tag">API Integration</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Guardian-Collar" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <img class="proj-image portrait" src="assets/GuardianCollar.png" alt="Guardian-Collar">
-          </div>
+          </a>
 
-          <div class="proj">
+          <div class="proj proj-omni" id="omni-card" role="button" tabindex="0" aria-expanded="false" aria-label="Choose Omni macOS or Windows repository">
             <div class="proj-body">
               <div class="proj-top">
                 <img class="proj-icon" src="assets/omni_logo.png" alt="Omni" style="transform: scale(1);">
@@ -721,18 +755,18 @@
               </div>
               <p>An invisible desktop AI assistant powered by Gemini built on Python, talks only when prompted with a key, and gives answers based on what it sees on screen, and what my requests are. Built primarily for macOS and Windows.</p>
               <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Shell Scripting</span><span class="proj-tag">API Integration</span><span class="proj-tag">AI</span><span class="proj-tag">CSS</span><span class="proj-tag">macOS</span><span class="proj-tag">Windows</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Omni" target="_blank" rel="noopener">macOS repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-                <a class="link" href="https://github.com/AfnanAnikk/Omni-Windows" target="_blank" rel="noopener">Windows repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:10px; flex-shrink:0; align-items:center; align-self:center;">
               <img src="assets/1.png" alt="Omni" style="width:140px; height:auto; display:block; background:transparent; transform:scale(0.9);">
               <img src="assets/2.png" alt="Omni" style="width:140px; height:auto; display:block; background:transparent; transform:scale(0.9);">
             </div>
+            <div class="omni-overlay" id="omni-overlay">
+              <a class="omni-repo-btn" href="https://github.com/AfnanAnikk/Omni" target="_blank" rel="noopener">macOS Repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a class="omni-repo-btn" href="https://github.com/AfnanAnikk/Omni-Windows" target="_blank" rel="noopener">Windows Repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
           </div>
 
-          <div class="proj">
+          <a class="proj" href="https://github.com/AfnanAnikk/Last-Card-game" target="_blank" rel="noopener">
             <div class="proj-body">
               <div class="proj-top">
                 <img class="proj-icon" src="assets/last_logo.jpeg" alt="Last-Card-game" style="transform: scale(1);">
@@ -740,14 +774,11 @@
               </div>
               <p>A web-based rendition of the classic UNO card game I made on TypeScript.</p>
               <div class="proj-tags"><span class="proj-tag">TypeScript</span><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JavaScript</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Last-Card-game" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <img class="proj-image landscape" src="assets/LastMobile.png" alt="Last-Card-game">
-          </div>
+          </a>
 
-          <div class="proj">
+          <a class="proj" href="https://github.com/AfnanAnikk/Last-Card-Mobile-App" target="_blank" rel="noopener">
             <div class="proj-body">
               <div class="proj-top">
                 <img class="proj-icon" src="assets/last_logo.jpeg" alt="Last-Card-game" style="transform: scale(1);">
@@ -755,42 +786,37 @@
               </div>
               <p>A Flutter-based cross-platform rendition of the UNO-inspired Last Card game.</p>
               <div class="proj-tags"><span class="proj-tag">Dart</span><span class="proj-tag">Flutter</span><span class="proj-tag">Mobile App Dev</span><span class="proj-tag">Game Development</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Last-Card-Mobile-App" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <img class="proj-image landscape" src="assets/LastWeb.png" alt="Last-Card-game">
-          </div>
+          </a>
 
-          <div class="proj">
+          <a class="proj" href="https://github.com/AfnanAnikk/BattleSquares" target="_blank" rel="noopener">
             <div class="proj-body">
               <div class="proj-top">
-                <div class="proj-icon" style="background:#F5B342;">BS</div>
+                <div class="proj-icon" style="background:#F5B342;" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B0E14" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="m14.5 14.5 6 6m0-6-6 6"/></svg>
+                </div>
                 <h3>BattleSquares</h3>
               </div>
               <p>My first project - a trading card game developed in JavaFX for AOOP course.</p>
               <div class="proj-tags"><span class="proj-tag">Java</span><span class="proj-tag">JavaFX</span><span class="proj-tag">Game Development</span><span class="proj-tag">OOP</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/BattleSquares" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <img class="proj-image landscape" src="assets/BattleSquares.png" alt="BattleSquares">
-          </div>
+          </a>
 
-          <div class="proj">
+          <a class="proj" href="https://github.com/AfnanAnikk/Pet-Town-UI-UX-Design" target="_blank" rel="noopener">
             <div class="proj-body">
               <div class="proj-top">
-                <div class="proj-icon" style="background:#B08CFF;">UX</div>
+                <div class="proj-icon" style="background:#B08CFF;" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B0E14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5Z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2Z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0Z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0Z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5Z"/></svg>
+                </div>
                 <h3>Pet Town UI/UX Design</h3>
               </div>
               <p>Hand-designed the complete UI/UX for the PetTown platform in Figma as part of a SAD lab project.</p>
               <div class="proj-tags"><span class="proj-tag">Figma</span><span class="proj-tag">User Interface Design</span><span class="proj-tag">UI/UX Design</span></div>
-              <div class="proj-links">
-                <a class="link" href="https://github.com/AfnanAnikk/Pet-Town-UI-UX-Design" target="_blank" rel="noopener">View repo <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
             <img class="proj-image landscape" src="assets/Figma.png" alt="Pet-Town-UI-UX-Design">
-          </div>
+          </a>
         </div>
       </div>
 
@@ -881,11 +907,11 @@
                   </div>
                   <div class="channel-videos-tray">
                     <div class="hits-grid cols-2">
-                    <a class="hit-card" href="https://youtu.be/CvYvdtLyMgc?si=ywHDk26mo9JBAlca" target="_blank" rel="noopener">
+                    <a class="hit-card" href="https://youtu.be/xpZ-jjZS2yA?si=jaWa-nVOaJcPaHY8" target="_blank" rel="noopener">
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-2.png" alt="The Quiet Hour recap - 279k views"></div>
                       <div class="hit-caption"><span class="hit-title">The Quiet Hour</span><span class="hit-views">279k views</span></div>
                     </a>
-                    <a class="hit-card" href="https://youtu.be/xpZ-jjZS2yA?si=jaWa-nVOaJcPaHY8" target="_blank" rel="noopener">
+                    <a class="hit-card" href="https://youtu.be/CvYvdtLyMgc?si=ywHDk26mo9JBAlca" target="_blank" rel="noopener">
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-3.png" alt="Cold Meat recap - 257k views"></div>
                       <div class="hit-caption"><span class="hit-title">Cold Meat</span><span class="hit-views">257k views</span></div>
                     </a>
@@ -999,6 +1025,47 @@
     const modalTitle = document.getElementById('modal-title');
     const backBtn = document.getElementById('modal-back');
     const openBtn = document.getElementById('open-scripts-modal');
+    const mainContent = document.getElementById('main-content');
+    const contentScroll = document.getElementById('content-scroll');
+    const progressBar = document.getElementById('scroll-progress-bar');
+    if (contentScroll && mainContent) {
+      contentScroll.addEventListener('scroll', function () {
+        const top = contentScroll.scrollTop;
+        mainContent.classList.toggle('scrolled', top > 4);
+        if (progressBar) {
+          const max = contentScroll.scrollHeight - contentScroll.clientHeight;
+          const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+          progressBar.style.width = pct.toFixed(1) + '%';
+        }
+      }, { passive: true });
+    }
+    const omniCard = document.getElementById('omni-card');
+    if (omniCard) {
+      omniCard.addEventListener('click', function (e) {
+        if (e.target.closest('a.omni-repo-btn')) return;
+        const open = omniCard.classList.toggle('open');
+        omniCard.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      omniCard.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const open = omniCard.classList.toggle('open');
+          omniCard.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!omniCard.contains(e.target) && omniCard.classList.contains('open')) {
+          omniCard.classList.remove('open');
+          omniCard.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && omniCard.classList.contains('open')) {
+          omniCard.classList.remove('open');
+          omniCard.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
     const globalSearch = document.getElementById('global-script-search');
     const globalResults = document.getElementById('global-results');
     const featuredSection = document.getElementById('featured-section');

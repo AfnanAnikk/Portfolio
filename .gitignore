@@ -1,0 +1,21 @@
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Raw / private local script & screenshot folders (do NOT push)
+Empty Note Scripts/
+Movie Recaps/
+Quaang Shorts/
+Scripts/
+screenshots/
+
+# Temporary / editor files
+*.tmp
+*.bak
+*.log
+*.swp
+*~
+.vscode/
+.idea/
