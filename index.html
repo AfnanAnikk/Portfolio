@@ -593,9 +593,10 @@
     border-radius:0 0 13px 13px;
     position:relative; z-index:2;
   }
-  .hits-grid{display:grid; gap:10px;}
-  .hits-grid.cols-3{grid-template-columns:repeat(3, minmax(0, 1fr));}
-  .hits-grid.cols-2{grid-template-columns:repeat(2, minmax(0, 1fr));}
+  .hits-grid{
+    display:grid; gap:10px;
+    grid-template-columns:repeat(auto-fit, minmax(175px, 1fr));
+  }
   .hit-card{
     background:var(--surface); border:1px solid var(--line); border-radius:10px;
     overflow:hidden; display:flex; flex-direction:column;
@@ -632,7 +633,7 @@
   footer{text-align:center; padding:30px 0 0; color:var(--muted); font-size:12px; font-family:'JetBrains Mono',monospace;}
 
   @media(max-width:760px){
-    .hits-grid.cols-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    .hits-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
     .page{grid-template-columns:1fr; padding-top:24px;}
     .sidebar{position:static; text-align:left; display:flex; align-items:center; gap:18px;}
     .avatar{width:88px; height:88px; aspect-ratio:auto; border-radius:14px;}
@@ -652,7 +653,7 @@
     .script-list{max-height:360px;}
   }
   @media(max-width:520px){
-    .hits-grid.cols-3, .hits-grid.cols-2{grid-template-columns:1fr;}
+    .hits-grid{grid-template-columns:1fr;}
     .channel-tag{position:static; align-self:flex-start; margin:0 14px 10px;}
     .channel-banner{padding:12px 12px 8px; max-height:110px;}
     .folder-btn{padding:11px 12px; gap:8px; flex-wrap:wrap;}
@@ -884,7 +885,7 @@
                     <img class="channel-banner" src="assets/featured/aninote-4.png" alt="AniNote YouTube channel (350k subscribers)">
                   </div>
                   <div class="channel-videos-tray">
-                    <div class="hits-grid cols-3">
+                    <div class="hits-grid">
                     <a class="hit-card" href="https://youtu.be/AwOMUmuzu44?si=EAki2gem8srrJnqT" data-yt="https://www.youtube.com/watch?v=AwOMUmuzu44" data-archive="https://web.archive.org/web/20261231082427/https://www.youtube.com/watch?si=EAki2gem8srrJnqT&amp;v=AwOMUmuzu44&amp;feature=youtu.be" target="_blank" rel="noopener">
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-1.png" alt="Baki Hanma recap - 1M views"></div>
                       <div class="hit-caption"><span class="hit-title">Baki Hanma</span><span class="hit-views">1M views</span></div>
@@ -906,14 +907,18 @@
                     <img class="channel-banner" src="assets/featured/movie-1.png" alt="Movie Recaps YouTube channel (2.81M subscribers)">
                   </div>
                   <div class="channel-videos-tray">
-                    <div class="hits-grid cols-2">
-                    <a class="hit-card" href="https://youtu.be/xpZ-jjZS2yA?si=jaWa-nVOaJcPaHY8" target="_blank" rel="noopener">
+                    <div class="hits-grid">
+                    <a class="hit-card" href="https://youtu.be/xpZ-jjZS2yA?si=jaWa-nVOaJcPaHY8" data-video-id="xpZ-jjZS2yA" target="_blank" rel="noopener">
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-2.png" alt="The Quiet Hour recap - 279k views"></div>
                       <div class="hit-caption"><span class="hit-title">The Quiet Hour</span><span class="hit-views">279k views</span></div>
                     </a>
-                    <a class="hit-card" href="https://youtu.be/CvYvdtLyMgc?si=ywHDk26mo9JBAlca" target="_blank" rel="noopener">
+                    <a class="hit-card" href="https://youtu.be/CvYvdtLyMgc?si=ywHDk26mo9JBAlca" data-video-id="CvYvdtLyMgc" target="_blank" rel="noopener">
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-3.png" alt="Cold Meat recap - 257k views"></div>
                       <div class="hit-caption"><span class="hit-title">Cold Meat</span><span class="hit-views">257k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/XE2p60IiGlY?si=ucm_XQCMwXPOmw89" data-video-id="XE2p60IiGlY" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-4.png" alt="Land of the Sons recap - 31k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Land of the Sons</span><span class="hit-views">31k views</span></div>
                     </a>
                     </div>
                   </div>
