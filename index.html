@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="day">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DHV0MMGHLQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DHV0MMGHLQ');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juboraz Afnan Mehmud, Portfolio</title>
@@ -983,7 +991,7 @@
         </div>
       </div>
 
-      <footer>Last updated Dec 19, 2026.</footer>
+      <footer>Last updated Jan 1, 2026.</footer>
 
     </main>
   </div>
@@ -1052,6 +1060,30 @@
     const modalTitle = document.getElementById('modal-title');
     const backBtn = document.getElementById('modal-back');
     const openBtn = document.getElementById('open-scripts-modal');
+    function trackEvent(name, params) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params || {});
+      }
+    }
+    const cvBtn = document.querySelector('.cv-btn');
+    if (cvBtn) {
+      cvBtn.addEventListener('click', function () {
+        trackEvent('cv_download');
+      });
+    }
+    document.querySelectorAll('a.proj, a.omni-repo-btn').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const titleEl = el.querySelector('h3');
+        trackEvent('project_click', { project_name: titleEl ? titleEl.textContent.trim() : el.textContent.trim() });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      const scriptLink = e.target.closest('a.script-item');
+      if (scriptLink) {
+        const titleEl = scriptLink.querySelector('.script-title');
+        trackEvent('script_download', { script_title: titleEl ? titleEl.textContent.trim() : '' });
+      }
+    });
     const omniCard = document.getElementById('omni-card');
     if (omniCard) {
       omniCard.addEventListener('click', function (e) {
@@ -1089,6 +1121,7 @@
       featuredToggle.addEventListener('click', function () {
         const isOpen = featuredSection.classList.toggle('open');
         featuredToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) trackEvent('featured_hits_open');
         if (isOpen && !archiveChecked) {
           archiveChecked = true;
           featuredSection.querySelectorAll('a.hit-card[data-archive]').forEach(function (card) {
@@ -1380,6 +1413,7 @@
     function toggleJourney() {
       const isOpen = journeyWrap.classList.toggle('open');
       openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) trackEvent('journey_open');
       if (isOpen && !modalBody.innerHTML) {
         renderYears();
       }
