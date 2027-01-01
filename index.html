@@ -134,8 +134,15 @@
   [data-theme="day"] .tag-pill{border-color:rgba(14,138,104,0.28);}
 
   .edu-row{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;}
+  .edu-row > div:first-child{flex:1; min-width:220px;}
   .edu-row h3{font-size:15.5px;}
   .edu-row .school{color:var(--muted); font-size:13.5px; margin-top:4px;}
+  .edu-row .school a{
+    color:var(--accent-ink); text-decoration:none;
+    border-bottom:1px dashed rgba(110,140,255,0.45);
+    transition:color .15s, border-color .15s;
+  }
+  .edu-row .school a:hover{color:var(--accent); border-bottom-style:solid;}
   .badge{
     font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-ink);
     background:var(--accent-soft); padding:6px 12px; border-radius:8px; white-space:nowrap;
@@ -600,6 +607,7 @@
     margin-top:0;
     border-radius:0 0 13px 13px;
     position:relative; z-index:2;
+    max-height:460px; overflow-y:auto;
   }
   .hits-grid{
     display:grid; gap:10px;
@@ -893,7 +901,11 @@
                     <img class="channel-banner" src="assets/featured/aninote-4.png" alt="AniNote YouTube channel (350k subscribers)">
                   </div>
                   <div class="channel-videos-tray">
-                    <div class="hits-grid">
+                                        <div class="hits-grid">
+                    <a class="hit-card" href="https://youtu.be/QGZ6ayPqDp4?si=5yx4mM1vLy2w-utL" data-yt="https://www.youtube.com/watch?v=QGZ6ayPqDp4" data-archive="https://web.archive.org/web/20261231083607/https://www.youtube.com/watch?si=5yx4mM1vLy2w-utL&amp;v=QGZ6ayPqDp4&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-3.png" alt="Infinite Mage recap - 1.1M views"></div>
+                      <div class="hit-caption"><span class="hit-title">Infinite Mage</span><span class="hit-views">1.1M views</span></div>
+                    </a>
                     <a class="hit-card" href="https://youtu.be/AwOMUmuzu44?si=EAki2gem8srrJnqT" data-yt="https://www.youtube.com/watch?v=AwOMUmuzu44" data-archive="https://web.archive.org/web/20261231082427/https://www.youtube.com/watch?si=EAki2gem8srrJnqT&amp;v=AwOMUmuzu44&amp;feature=youtu.be" target="_blank" rel="noopener">
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-1.png" alt="Baki Hanma recap - 1M views"></div>
                       <div class="hit-caption"><span class="hit-title">Baki Hanma</span><span class="hit-views">1M views</span></div>
@@ -902,9 +914,89 @@
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-2.png" alt="Zettai Karen Children recap - 998k views"></div>
                       <div class="hit-caption"><span class="hit-title">Zettai Karen Children</span><span class="hit-views">998k views</span></div>
                     </a>
-                    <a class="hit-card" href="https://youtu.be/QGZ6ayPqDp4?si=5yx4mM1vLy2w-utL" data-yt="https://www.youtube.com/watch?v=QGZ6ayPqDp4" data-archive="https://web.archive.org/web/20261231083607/https://www.youtube.com/watch?si=5yx4mM1vLy2w-utL&amp;v=QGZ6ayPqDp4&amp;feature=youtu.be" target="_blank" rel="noopener">
-                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-3.png" alt="Infinite Mage recap - 1.1M views"></div>
-                      <div class="hit-caption"><span class="hit-title">Infinite Mage</span><span class="hit-views">1.1M views</span></div>
+                    <a class="hit-card" href="https://youtu.be/DyiADAc-Egw?si=r1umlrKbYeRvC4MK" data-yt="https://www.youtube.com/watch?v=DyiADAc-Egw" data-archive="https://web.archive.org/web/20270101093016/https://www.youtube.com/watch?si=r1umlrKbYeRvC4MK&amp;v=DyiADAc-Egw&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-5.png" alt="Baki Hanma Pt. 3 recap - 709k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Baki Hanma Pt. 3</span><span class="hit-views">709k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/DrFRfApWmNk?si=NTOlexZXFq6soUlW" data-yt="https://www.youtube.com/watch?v=DrFRfApWmNk" data-archive="https://web.archive.org/web/20270101093249/https://www.youtube.com/watch?si=NTOlexZXFq6soUlW&amp;v=DrFRfApWmNk&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-6.png" alt="The Beginning After The End recap - 693k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The Beginning After The End</span><span class="hit-views">693k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/IBlOA8wcIEY?si=co2s80BvlTMMPK7G" data-yt="https://www.youtube.com/watch?v=IBlOA8wcIEY" data-archive="https://web.archive.org/web/20270101093355/https://www.youtube.com/watch?si=co2s80BvlTMMPK7G&amp;v=IBlOA8wcIEY&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-7.png" alt="I Regressed to My Ruined Family recap - 552k views"></div>
+                      <div class="hit-caption"><span class="hit-title">I Regressed to My Ruined Family</span><span class="hit-views">552k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/rXu2-6LNCxk?si=QnAIGfgtsz9t2AvK" data-yt="https://www.youtube.com/watch?v=rXu2-6LNCxk" data-archive="https://web.archive.org/web/20270101093636/https://www.youtube.com/watch?si=QnAIGfgtsz9t2AvK&amp;v=rXu2-6LNCxk&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-8.png" alt="Infinite Mage Pt. 3 recap - 538k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Infinite Mage Pt. 3</span><span class="hit-views">538k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/iunkdQUEec4?si=_aKcjmdG1iRhbtbB" data-yt="https://www.youtube.com/watch?v=iunkdQUEec4" data-archive="https://web.archive.org/web/20270101094037/https://www.youtube.com/watch?si=_aKcjmdG1iRhbtbB&amp;v=iunkdQUEec4&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-9.png" alt="Akashic Records of Bastard Magic Instructor recap - 479k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Akashic Records of Bastard Magic Instructor</span><span class="hit-views">479k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/05P3wNOMdsI?si=icKyxsLf5Y7tik-3" data-yt="https://www.youtube.com/watch?v=05P3wNOMdsI" data-archive="https://web.archive.org/web/20270101094224/https://www.youtube.com/watch?si=icKyxsLf5Y7tik-3&amp;v=05P3wNOMdsI&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-10.png" alt="The Strongest Sage with the Weakest Crest recap - 469k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The Strongest Sage with the Weakest Crest</span><span class="hit-views">469k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/ZLL_T_kssec?si=scHlYyZSqVRF1iC7" data-yt="https://www.youtube.com/watch?v=ZLL_T_kssec" data-archive="https://web.archive.org/web/20270101094327/https://www.youtube.com/watch?si=scHlYyZSqVRF1iC7&amp;v=ZLL_T_kssec&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-11.png" alt="The Laid Off Demon King recap - 461k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The Laid Off Demon King</span><span class="hit-views">461k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/iIVDdHKKo8o?si=ZCqI4dXK8E9T0Due" data-yt="https://www.youtube.com/watch?v=iIVDdHKKo8o" data-archive="https://web.archive.org/web/20270101094549/https://www.youtube.com/watch?si=ZCqI4dXK8E9T0Due&amp;v=iIVDdHKKo8o&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-12.png" alt="The Beginning After The End Pt. 2 recap - 460k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The Beginning After The End Pt. 2</span><span class="hit-views">460k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/HJlJFnNZVU8?si=qkMYJ4R5Pn8YBk1A" data-yt="https://www.youtube.com/watch?v=HJlJFnNZVU8" data-archive="https://web.archive.org/web/20270101094841/https://www.youtube.com/watch?si=qkMYJ4R5Pn8YBk1A&amp;v=HJlJFnNZVU8&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-13.png" alt="Sweet Reincarnation recap - 457k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Sweet Reincarnation</span><span class="hit-views">457k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/vsG7jRbQbkI?si=PfCTuXrmp43opou2" data-yt="https://www.youtube.com/watch?v=vsG7jRbQbkI" data-archive="https://web.archive.org/web/20270101095048/https://www.youtube.com/watch?si=PfCTuXrmp43opou2&amp;v=vsG7jRbQbkI&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-14.png" alt="Baki Hanma Pt. 2 recap - 444k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Baki Hanma Pt. 2</span><span class="hit-views">444k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/lwiUjd9-bTM?si=_zOa6SEflh7OwTK2" data-yt="https://www.youtube.com/watch?v=lwiUjd9-bTM" data-archive="https://web.archive.org/web/20270101095154/https://www.youtube.com/watch?si=_zOa6SEflh7OwTK2&amp;v=lwiUjd9-bTM&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-15.png" alt="Infinite Mage Pt. 2 recap - 416k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Infinite Mage Pt. 2</span><span class="hit-views">416k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/EJqNdFxtxpE?si=34dcqlpioanW-E8j" data-yt="https://www.youtube.com/watch?v=EJqNdFxtxpE" data-archive="https://web.archive.org/web/20270101095332/https://www.youtube.com/watch?si=34dcqlpioanW-E8j&amp;v=EJqNdFxtxpE&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-16.png" alt="Big Order recap - 406k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Big Order</span><span class="hit-views">406k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/s06HS-oDHn4?si=P4Jq92Woe2oE8Fu1" data-yt="https://www.youtube.com/watch?v=s06HS-oDHn4" data-archive="https://web.archive.org/web/20270101095545/https://www.youtube.com/watch?si=P4Jq92Woe2oE8Fu1&amp;v=s06HS-oDHn4&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-17.png" alt="Terra Formars recap - 310k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Terra Formars</span><span class="hit-views">310k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/hTJqTTKwc68?si=TOt4hqLjAmpvI6nq" data-yt="https://www.youtube.com/watch?v=hTJqTTKwc68" data-archive="https://web.archive.org/web/20270101095648/https://www.youtube.com/watch?si=TOt4hqLjAmpvI6nq&amp;v=hTJqTTKwc68&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-18.png" alt="Kaiju No. 8 Pt. 2 recap - 305k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Kaiju No. 8 Pt. 2</span><span class="hit-views">305k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/nXcksGVh5D4?si=FJ4mJqmhjj_3wFr1" data-yt="https://www.youtube.com/watch?v=nXcksGVh5D4" data-archive="https://web.archive.org/web/20270101095757/https://www.youtube.com/watch?si=FJ4mJqmhjj_3wFr1&amp;v=nXcksGVh5D4&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-19.png" alt="Clevatess recap - 278k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Clevatess</span><span class="hit-views">278k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/ksKr3T_pfUc?si=T67kiZppGciVEvIm" data-yt="https://www.youtube.com/watch?v=ksKr3T_pfUc" data-archive="https://web.archive.org/web/20270101095911/https://www.youtube.com/watch?si=T67kiZppGciVEvIm&amp;v=ksKr3T_pfUc&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-20.png" alt="Kaiju No. 8 recap - 254k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Kaiju No. 8</span><span class="hit-views">254k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/AGlvIwNQ56Q?si=PEY-FsnKltrCkgmY" data-yt="https://www.youtube.com/watch?v=AGlvIwNQ56Q" data-archive="https://web.archive.org/web/20270101100006/https://www.youtube.com/watch?si=PEY-FsnKltrCkgmY&amp;v=AGlvIwNQ56Q&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-21.png" alt="Re:Monster recap - 235k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Re:Monster</span><span class="hit-views">235k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/iR8ZbeRO4kI?si=_kNoZeBgZow7XKhl" data-yt="https://www.youtube.com/watch?v=iR8ZbeRO4kI" data-archive="https://web.archive.org/web/20270101100140/https://www.youtube.com/watch?si=_kNoZeBgZow7XKhl&amp;v=iR8ZbeRO4kI&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-22.png" alt="Yozakura Family recap - 232k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Yozakura Family</span><span class="hit-views">232k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/ECDhip_WEvM?si=xabtu8VTA5K1HSSr" data-yt="https://www.youtube.com/watch?v=ECDhip_WEvM" data-archive="https://web.archive.org/web/20270101100448/https://www.youtube.com/watch?si=xabtu8VTA5K1HSSr&amp;v=ECDhip_WEvM&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-23.png" alt="I&#x27;m the Evil Lord of an Intergalactic Empire! recap - 231k views"></div>
+                      <div class="hit-caption"><span class="hit-title">I&#x27;m the Evil Lord of an Intergalactic Empire!</span><span class="hit-views">231k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/4WMg-Iq_mNk?si=fM9TcNrnAK6CePCv" data-yt="https://www.youtube.com/watch?v=4WMg-Iq_mNk" data-archive="https://web.archive.org/web/20270101100738/https://www.youtube.com/watch?si=fM9TcNrnAK6CePCv&amp;v=4WMg-Iq_mNk&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-24.png" alt="The World&#x27;s Finest Assassin recap - 227k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The World&#x27;s Finest Assassin</span><span class="hit-views">227k views</span></div>
+                    </a>
+                    <a class="hit-card" href="https://youtu.be/6G1hA7twKq8?si=lX3pNU14aVNbIn7L" data-yt="https://www.youtube.com/watch?v=6G1hA7twKq8" data-archive="https://web.archive.org/web/20270101101020/https://www.youtube.com/watch?si=lX3pNU14aVNbIn7L&amp;v=6G1hA7twKq8&amp;feature=youtu.be" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/aninote-25.png" alt="The Faraway Paladin recap - 226k views"></div>
+                      <div class="hit-caption"><span class="hit-title">The Faraway Paladin</span><span class="hit-views">226k views</span></div>
                     </a>
                     </div>
                   </div>
@@ -924,9 +1016,9 @@
                       <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-3.png" alt="Cold Meat recap - 257k views"></div>
                       <div class="hit-caption"><span class="hit-title">Cold Meat</span><span class="hit-views">257k views</span></div>
                     </a>
-                    <a class="hit-card" href="https://youtu.be/XE2p60IiGlY?si=ucm_XQCMwXPOmw89" data-video-id="XE2p60IiGlY" target="_blank" rel="noopener">
-                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-4.png" alt="Land of the Sons recap - 31k views"></div>
-                      <div class="hit-caption"><span class="hit-title">Land of the Sons</span><span class="hit-views">31k views</span></div>
+                    <a class="hit-card" href="https://youtu.be/XE2p60IiGlY?si=ucm_XQCMwXPOmw89" data-video-id="XE2p60IiGlY" data-min-views="250000" target="_blank" rel="noopener">
+                      <div class="hit-thumb-wrap"><img class="hit-thumb" src="assets/featured/movie-4.png" alt="Land of the Sons recap - 250k views"></div>
+                      <div class="hit-caption"><span class="hit-title">Land of the Sons</span><span class="hit-views">250k views</span></div>
                     </a>
                     </div>
                   </div>
@@ -945,6 +1037,25 @@
           </div>
         </div>
       </section>
+
+      <div class="card">
+        <h2>Ongoing Research Papers &amp; Projects</h2>
+        <div class="rule"></div>
+        <div class="edu-row" style="padding-bottom:14px; border-bottom:1px dashed var(--line);">
+          <div>
+            <h3>KAI</h3>
+            <div class="school">Under <a href="https://cse.uiu.ac.bd/faculty/dr-jannatun-noor-mukta/" target="_blank" rel="noopener">Dr. Jannatun Noor</a> ma'am's supervision, working on<br>an AR/VR Capstone research project.</div>
+          </div>
+          <div class="badge">2026–2027</div>
+        </div>
+        <div class="edu-row" style="padding-top:14px;">
+          <div>
+            <h3>Gorbho</h3>
+            <div class="school">Under <a href="https://cse.uiu.ac.bd/faculty/ohidujjaman/" target="_blank" rel="noopener">Dr. Ohidujjaman</a> sir's supervision, working on<br>a comparative Machine Learning medical study.</div>
+          </div>
+          <div class="badge">2026–2027</div>
+        </div>
+      </div>
 
       <div class="card">
         <h2>Skills</h2>
