@@ -5,11 +5,16 @@
 .Trashes
 
 # Raw / private local script & screenshot folders (do NOT push)
-Empty Note Scripts/
-Movie Recaps/
-Quaang Shorts/
-Scripts/
-screenshots/
+/Empty Note Scripts/
+/Movie Recaps/
+/Quaang Shorts/
+/Scripts/
+/screenshots/
+/local-admin/
+
+# Python cache
+__pycache__/
+*.pyc
 
 # Temporary / editor files
 *.tmp
